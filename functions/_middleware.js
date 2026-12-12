@@ -54,37 +54,39 @@ const MEMBER_NAV = `<script>(function(){
 // 首页「用户模式」区块：登录后在 #app 之前插入一块用户主页（名字/统计/最近文件/快捷入口），
 // 未登录完全不渲染 → 首页保持原本的游客上传页。
 const USERHOME = `<style id="qlaHomeCss">
-#qlaHome{display:none;box-sizing:border-box;position:relative;z-index:20;isolation:isolate;padding:6px 0 0;color:var(--el-text-color-primary);text-align:left;font-family:inherit}
-#qlaHome .qh-inner{max-width:900px;margin:0 auto;padding:0 20px;box-sizing:border-box}
-#qlaHome .qh-top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:0 0 8px}
-#qlaHome .qh-av{width:34px;height:34px;border-radius:50%;background:var(--el-color-primary);color:#fff;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:600;flex:0 0 auto;text-transform:uppercase}
+#qlaHome{display:none;box-sizing:border-box;width:100%;position:relative;z-index:20;isolation:isolate;padding:4px 0 0;color:var(--el-text-color-primary);text-align:left;font-family:inherit}
+#qlaHome .qh-inner{max-width:900px;margin:0 auto;padding:0 40px;box-sizing:border-box}
+#qlaHome .qh-top{display:flex;align-items:center;gap:9px;flex-wrap:wrap;padding:0 0 6px}
+#qlaHome .qh-av{width:28px;height:28px;border-radius:50%;background:var(--el-color-primary);color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600;flex:0 0 auto;text-transform:uppercase}
 #qlaHome .qh-id{flex:1 1 130px;min-width:0}
-#qlaHome .qh-hi{font-size:14.5px;font-weight:600;line-height:1.35;color:var(--el-text-color-primary);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#qlaHome .qh-hi{font-size:13.5px;font-weight:600;line-height:1.3;color:var(--el-text-color-primary);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #qlaHome .qh-hi b{color:var(--el-color-primary)}
 #qlaHome .qh-role{display:inline-block;margin-left:6px;padding:0 6px;height:17px;line-height:16px;border-radius:999px;font-size:10.5px;font-weight:500;color:var(--el-color-primary);background:var(--el-color-primary-light-9);border:1px solid var(--el-color-primary-light-7);vertical-align:1px}
-#qlaHome .qh-sub{margin-top:2px;font-size:11.5px;color:var(--el-text-color-secondary);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#qlaHome .qh-sub{margin-top:2px;font-size:11.5px;line-height:1.45;color:var(--el-text-color-secondary)}
 #qlaHome .qh-btns{display:flex;gap:2px;align-items:center;flex:0 0 auto;margin-left:auto}
 #qlaHome .qh-lnk{border:0;background:transparent;padding:4px 8px;border-radius:6px;font:inherit;font-size:12.5px;color:var(--el-text-color-secondary);cursor:pointer;text-decoration:none;transition:.15s}
 #qlaHome .qh-lnk:hover{color:var(--el-color-primary);background:var(--el-fill-color-light)}
 #qlaHome .qh-lnk.main{color:var(--el-color-primary);font-weight:600}
-#qlaHome .qh-stats{display:flex;align-items:center;flex-wrap:wrap;font-size:12.5px;color:var(--el-text-color-secondary);padding:0 0 2px}
+#qlaHome .qh-stats{display:none}
 #qlaHome .qh-stat{display:inline-flex;align-items:baseline;gap:3px}
 #qlaHome .qh-stat b{color:var(--el-text-color-primary);font-weight:600;font-size:13px}
 #qlaHome .qh-dot{display:inline-block;margin:0 9px;width:3px;height:3px;border-radius:50%;background:var(--el-text-color-placeholder);vertical-align:middle}
-#qlaHome .qh-sec{margin-top:8px;border-top:1px solid var(--el-border-color-extra-light);padding-top:9px}
+#qlaHome .qh-sec{margin-top:2px;border-top:1px solid var(--el-border-color-extra-light);padding-top:6px}
 #qlaHome .qh-secHead{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:1px}
 #qlaHome .qh-secTitle{font-size:12.5px;font-weight:600;color:var(--el-text-color-regular)}
 #qlaHome .qh-more{font-size:12px;color:var(--el-text-color-secondary);text-decoration:none}
+#qlaHome .qh-toggle{border:0;background:transparent;padding:2px 6px;border-radius:5px;font:inherit;font-size:11.5px;color:var(--el-text-color-secondary);cursor:pointer}
+#qlaHome .qh-toggle:hover{color:var(--el-color-primary);background:var(--el-fill-color-light)}
 #qlaHome .qh-more:hover{color:var(--el-color-primary)}
-#qlaHome .qh-row{display:flex;align-items:center;gap:10px;padding:7px 0}
+#qlaHome .qh-row{display:flex;align-items:center;gap:9px;padding:5px 0}
 #qlaHome .qh-row+.qh-row{border-top:1px solid var(--el-border-color-extra-light)}
-#qlaHome .qh-th{width:32px;height:32px;flex:0 0 auto;border-radius:7px;overflow:hidden;display:flex;align-items:center;justify-content:center;background:var(--el-fill-color-light);color:var(--el-text-color-secondary);font-size:15px;text-decoration:none}
+#qlaHome .qh-th{width:26px;height:26px;flex:0 0 auto;border-radius:6px;overflow:hidden;display:flex;align-items:center;justify-content:center;background:var(--el-fill-color-light);color:var(--el-text-color-secondary);font-size:15px;text-decoration:none}
 #qlaHome .qh-th img{width:100%;height:100%;object-fit:cover;display:block}
 #qlaHome .qh-file{flex:1 1 120px;min-width:0}
-#qlaHome .qh-fname{display:block;font-size:12.8px;color:var(--el-text-color-primary);text-decoration:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#qlaHome .qh-fname{display:block;font-size:12.2px;color:var(--el-text-color-primary);text-decoration:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #qlaHome .qh-fname:hover{color:var(--el-color-primary)}
-#qlaHome .qh-fmeta{font-size:11px;color:var(--el-text-color-secondary);margin-top:1px}
-#qlaHome .qh-acts{display:flex;gap:1px;flex:0 0 auto}
+#qlaHome .qh-fmeta{font-size:10.5px;color:var(--el-text-color-secondary);margin-top:1px}
+#qlaHome .qh-acts{display:none}
 #qlaHome .qh-mini{border:0;background:transparent;padding:3px 7px;border-radius:5px;font:inherit;font-size:11.5px;color:var(--el-text-color-secondary);cursor:pointer;transition:.15s}
 #qlaHome .qh-mini:hover{color:var(--el-color-primary);background:var(--el-fill-color-light)}
 #qlaHome .qh-empty{padding:13px 0 6px;font-size:12px;color:var(--el-text-color-secondary);text-align:center}
@@ -106,9 +108,8 @@ body.qla-user #app .upload-form{flex:0 0 auto;top:0}
         <button class="qh-lnk" type="button" id="qhQuit">退出</button>
       </div>
     </div>
-    <div class="qh-stats" id="qhStats"></div>
     <div class="qh-sec">
-      <div class="qh-secHead"><span class="qh-secTitle">最近上传</span><a class="qh-more" href="/user">全部文件 &rsaquo;</a></div>
+      <div class="qh-secHead"><span class="qh-secTitle">最近上传</span><span><button class="qh-toggle" type="button" id="qhToggle" style="display:none">展开</button><a class="qh-more" href="/user">全部 &rsaquo;</a></span></div>
       <div id="qhList"></div>
       <div class="qh-empty" id="qhEmpty">还没有上传过文件，上面拖一张进来试试</div>
     </div>
@@ -131,22 +132,28 @@ body.qla-user #app .upload-form{flex:0 0 auto;top:0}
   function fallback(t){ var ta=document.createElement('textarea'); ta.value=t;
     ta.style.position='fixed'; ta.style.opacity='0'; document.body.appendChild(ta); ta.select();
     try{ document.execCommand('copy'); }catch(e){} document.body.removeChild(ta); }
-  function stat(v,l){ return '<span class="qh-stat"><b>'+v+'</b>'+l+'</span>'; }
   function render(d){
     var u=d.user||{}, st=d.stats||{};
     $('qhName').textContent = u.displayName || u.username || '用户';
     $('qhAv').textContent = String(u.displayName || u.username || 'U').charAt(0);
     var sub=[];
-    sub.push(st.lastUploadAt ? ('最近上传 '+fmtTime(st.lastUploadAt)) : '还没有上传记录');
+    sub.push((st.fileCount||0) + ' 个文件');
+    sub.push(fmtSize(st.totalSize||0));
+    if (st.aliasCount) sub.push(st.aliasCount + ' 条链接');
     if (u.shareEnabled) sub.push('分享已开启');
+    if (st.lastUploadAt) sub.push('最近 ' + fmtTime(st.lastUploadAt));
     $('qhSub').textContent = sub.join(' · ');
-    $('qhStats').innerHTML = [ stat(st.fileCount||0,' 个文件'), stat(fmtSize(st.totalSize||0),' 占用'), stat(st.aliasCount||0,' 条固定链接') ].join('<span class="qh-dot"></span>');
     renderList(d.recent||[]);
   }
+  var lastList=[], expanded=false;
   function renderList(list){
+    lastList = list;
     var wrap=$('qhList'); wrap.innerHTML='';
+    var show = expanded ? list : list.slice(0,1);
     $('qhEmpty').style.display = list.length ? 'none' : 'block';
-    for (var i=0;i<list.length;i++){
+    var tg=$('qhToggle');
+    if (tg){ tg.style.display = list.length>1 ? 'inline-block' : 'none'; tg.textContent = expanded ? '收起' : ('展开 '+list.length); }
+    for (var i=0;i<show.length;i++){
       (function(f){
         var row=document.createElement('div'); row.className='qh-row';
         var th=document.createElement('a'); th.className='qh-th'; th.href=f.url; th.target='_blank'; th.rel='noopener';
@@ -170,9 +177,11 @@ body.qla-user #app .upload-form{flex:0 0 auto;top:0}
         acts.appendChild(b1); acts.appendChild(b2);
         row.appendChild(th); row.appendChild(info); row.appendChild(acts);
         wrap.appendChild(row);
-      })(list[i]);
+      })(show[i]);
     }
   }
+  var tgl=$('qhToggle');
+  if (tgl) tgl.addEventListener('click', function(){ expanded = !expanded; renderList(lastList); });
   var busy=false;
   // 放进 upload-home 内部、站点 header 之后（上传卡片之前）：
   // 避开右上角那些固定悬浮的主题/更多菜单按钮，不会和它们重叠；随内容流上下移动。
