@@ -165,7 +165,7 @@ export async function getMember(env, request) {
     }
     if (!data || !data.uid) return null;
     const user = await getUserByUid(env, data.uid);
-    if (!user) return null;
+    if (!user || user.disabled) return null;
     return { uid: data.uid, user, token };
 }
 
@@ -383,4 +383,116 @@ export async function setShareToken(env, user, { enabled, rotate }) {
     user.shareEnabled = true;
     await saveUser(env, user);
     return shareTokenFor(user);
+}
+
+/* ---------------- 管理端：会员数据 ---------------- */
+
+export async function createPasswordHash(password) {
+    const salt = b64encode(randomBytes(16));
+    const passwordHash = await hashPassword(password, salt);
+    return { salt, passwordHash, iterations: 100000 };
+}
+
+export async function listAllMembers(env) {
+    const out = [];
+    let cursor;
+    do {
+        const page = await db(env).list({ prefix: 'manage@member@user@', limit: 500, cursor });
+        for (const k of page.keys || []) {
+            let raw;
+            try {
+                raw = await db(env).get(k.name);
+            } catch (e) {
+                continue;
+            }
+            if (!raw) continue;
+            try {
+                out.push(JSON.parse(raw));
+            } catch (e) {}
+        }
+        cursor = page.list_complete ? undefined : page.cursor;
+    } while (cursor);
+    return out;
+}
+
+export async function purgeMemberFiles(env, uid, origin) {
+    const list = await getFileIndex(env, uid);
+    const ids = list.map((f) => f && f.id).filter(Boolean);
+    let deleted = 0;
+    let failed = 0;
+    if (ids.length && origin) {
+        await withAdminSession(env, async (token) => {
+            for (const id of ids) {
+                try {
+                    const res = await fetch(`${origin}/api/manage/delete/${encodeFilePath(id)}`, {
+                        method: 'DELETE',
+                        headers: { cookie: 'admin_session=' + token },
+                    });
+                    if (res.ok) deleted++;
+                    else failed++;
+                } catch (e) {
+                    failed++;
+                }
+            }
+        });
+    }
+    for (const id of ids) {
+        try {
+            await deleteFileRecord(env, id);
+        } catch (e) {}
+    }
+    await saveFileIndex(env, uid, []);
+    return { total: ids.length, deleted, failed };
+}
+
+export async function purgeMemberAliases(env, uid) {
+    const list = await getAliasIndex(env, uid);
+    for (const alias of list) {
+        try {
+            await deleteAliasRecord(env, alias);
+        } catch (e) {}
+    }
+    await saveAliasIndex(env, uid, []);
+    return list.length;
+}
+
+export async function deleteMemberSessions(env, uid) {
+    let removed = 0;
+    let cursor;
+    do {
+        const page = await db(env).list({ prefix: 'manage@member@session@', limit: 500, cursor });
+        for (const k of page.keys || []) {
+            let raw;
+            try {
+                raw = await db(env).get(k.name);
+            } catch (e) {
+                continue;
+            }
+            let data = null;
+            try {
+                data = raw ? JSON.parse(raw) : null;
+            } catch (e) {}
+            if (data && data.uid === uid) {
+                try {
+                    await db(env).delete(k.name);
+                    removed++;
+                } catch (e) {}
+            }
+        }
+        cursor = page.list_complete ? undefined : page.cursor;
+    } while (cursor);
+    return removed;
+}
+
+export async function deleteMemberCompletely(env, user, origin) {
+    const files = await purgeMemberFiles(env, user.uid, origin);
+    const aliasCount = await purgeMemberAliases(env, user.uid);
+    const sessions = await deleteMemberSessions(env, user.uid);
+    try {
+        await db(env).delete(K.files(user.uid));
+        await db(env).delete(K.aliases(user.uid));
+        await db(env).delete(`manage@member@uid@${user.uid}`);
+        await db(env).delete(K.user(user.username));
+    } catch (e) {}
+    return { files, aliasCount, sessions };
 }

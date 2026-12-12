@@ -1,6 +1,6 @@
 import {
     json, fail, readJson, getUser, normalizeUsername, verifyUserPassword,
-    publicUser, createMemberSession,
+    publicUser, createMemberSession, saveUser,
 } from '../../utils/userSystem.js';
 
 export async function onRequestPost(context) {
@@ -17,6 +17,12 @@ export async function onRequestPost(context) {
 
     const valid = await verifyUserPassword(user, password);
     if (!valid) return fail('用户名或密码错误', 401);
+    if (user.disabled) return fail('账号已被管理员禁用，请联系站长', 403);
+
+    user.lastLoginAt = Date.now();
+    try {
+        await saveUser(env, user);
+    } catch (e) {}
 
     const { token, cookie } = await createMemberSession(env, user.uid);
     return json(
