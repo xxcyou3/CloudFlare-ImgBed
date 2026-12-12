@@ -354,6 +354,8 @@ async function hmacHex(secret, message) {
  * 分享令牌 = uid + "." + HMAC(shareSecret, uid) 前 24 位
  * 无状态：不写映射表，换链接只改 shareSecret，旧链接立刻失效。
  */
+export const SHARE_IMPL = 'v5';
+
 export async function shareTokenFor(user) {
     if (!user || !user.shareEnabled || !user.shareSecret) return '';
     const sig = await hmacHex(user.shareSecret, user.uid);
