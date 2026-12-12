@@ -194,7 +194,7 @@ html.dark #qlaHome .qh-empty{color:#71717a}
     }
     $('qhStats').innerHTML = hs;
 
-    var list = (d.recent || []).slice(0, 6);
+    var list = (d.recent || []).slice(0, (window.innerWidth < 560 ? 4 : 6));
     var wrap = $('qhList');
     wrap.innerHTML = '';
     $('qhEmpty').style.display = list.length ? 'none' : 'block';
@@ -257,6 +257,12 @@ html.dark #qlaHome .qh-empty{color:#71717a}
         render(d);
         box.style.display = 'block';
         mount();
+        try {
+          if (!window.__qlaHomePos) {
+            window.__qlaHomePos = 1;
+            if (window.scrollY > 8) setTimeout(function () { window.scrollTo(0, 0); }, 60);
+          }
+        } catch (e) {}
       })
       .catch(function(){ drop(); });
   }
