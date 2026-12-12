@@ -1,7 +1,53 @@
 import { withProjectHeaders } from './utils/projectHeaders.js';
 
-// 首页右下角的「用户中心 · 登录」快捷入口（新增文件，不改上游前端）
-const MEMBER_ENTRY = `<div id="memberEntry" style="position:fixed;right:14px;bottom:18px;z-index:2147483000"><a href="/user" aria-label="用户中心" style="display:inline-flex;align-items:center;gap:7px;padding:10px 15px;border-radius:12px;background:#4a5d9b;border:1px solid rgba(255,255,255,.08);color:#fff;font:600 13px/1.1 Avenir,Helvetica,Arial,'PingFang SC','Microsoft YaHei',sans-serif;text-decoration:none;box-shadow:0 8px 24px rgba(0,0,0,.35)"><span style="font-size:14px;line-height:1">&#128100;</span><span>用户中心 · 登录</span></a></div>`;
+// 首页右上角「⋯」菜单里的「用户中心」入口（注入项，Vue 重渲染自动补回）
+const MEMBER_NAV = `<script>(function(){
+    var ICON = 'M224 256A128 128 0 1 0 224 0a128 128 0 1 0 0 256zm-45.7 48C79.8 304 0 383.8 0 482.3C0 498.7 13.3 512 29.7 512H418.3c16.4 0 29.7-13.3 29.7-29.7C448 383.8 368.2 304 269.7 304H178.3z';
+    function isHomeMenu(menu){
+        var t = menu.textContent || '';
+        return t.indexOf('粘贴上传') >= 0 || t.indexOf('上传记录') >= 0 || t.indexOf('查看文档') >= 0;
+    }
+    function makeItem(){
+        var ns = 'http://www.w3.org/2000/svg';
+        var li = document.createElement('li');
+        li.className = 'el-dropdown-menu__item';
+        li.setAttribute('data-qla', 'member');
+        li.setAttribute('role', 'menuitem');
+        li.setAttribute('tabindex', '-1');
+        li.setAttribute('aria-disabled', 'false');
+        var svg = document.createElementNS(ns, 'svg');
+        svg.setAttribute('class', 'svg-inline--fa fa-user');
+        svg.setAttribute('viewBox', '0 0 448 512');
+        svg.setAttribute('data-icon', 'user');
+        svg.setAttribute('aria-hidden', 'true');
+        svg.style.cssText = 'width:16px;margin-right:8px;text-align:center';
+        var path = document.createElementNS(ns, 'path');
+        path.setAttribute('fill', 'currentColor');
+        path.setAttribute('d', ICON);
+        svg.appendChild(path);
+        li.appendChild(svg);
+        li.appendChild(document.createTextNode('用户中心'));
+        li.addEventListener('click', function (ev) {
+            ev.preventDefault();
+            ev.stopPropagation();
+            window.location.href = '/user';
+        }, true);
+        return li;
+    }
+    function install(){
+        var menus = document.querySelectorAll('.el-dropdown-menu');
+        for (var i = 0; i < menus.length; i++) {
+            var menu = menus[i];
+            if (!isHomeMenu(menu)) continue;
+            if (menu.querySelector('[data-qla="member"]')) continue;
+            menu.insertBefore(makeItem(), menu.firstChild);
+        }
+    }
+    install();
+    var mo = new MutationObserver(function(){ install(); });
+    mo.observe(document.documentElement, { childList: true, subtree: true });
+    setInterval(install, 1200);
+})();</` + `script>`;
 
 // 把「注册用户」挂进后台顶部的页面切换器（和文件管理/用户管理/系统设置同一排），不再用外置悬浮按钮
 const ADMIN_ROUTES = ['/dashboard', '/systemConfig', '/customerConfig', '/whiteliston', '/blockimg'];
@@ -57,9 +103,9 @@ function injectAdminEntry(html) {
 }
 
 function injectMemberEntry(html) {
-    if (html.includes('id="memberEntry"')) return html;
+    if (html.includes('data-qla="member"')) return html;
     const idx = html.lastIndexOf('</body>');
-    return idx === -1 ? html + MEMBER_ENTRY : html.slice(0, idx) + MEMBER_ENTRY + html.slice(idx);
+    return idx === -1 ? html + MEMBER_NAV : html.slice(0, idx) + MEMBER_NAV + html.slice(idx);
 }
 
 // 自定义适配器通过请求上下文声明平台；Pages 使用原生 Functions 入口。
