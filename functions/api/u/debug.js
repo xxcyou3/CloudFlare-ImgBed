@@ -22,5 +22,12 @@ export async function onRequestGet(context) {
         localToken: `${String(u.uid)}.${sig.slice(0, 24)}`,
         moduleToken: await shareTokenFor(u),
         userJson: JSON.stringify(u),
+        s1: u.uid,
+        s2: String(u.uid),
+        s3: u.uid + '',
+        s4: [u.uid].join(''),
+        s5: JSON.stringify(u.uid),
+        sigFull: sig,
+        concat: String(u.uid) + '.' + sig.slice(0, 24),
     });
 }
