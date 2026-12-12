@@ -43,10 +43,14 @@ export async function readJson(request) {
     }
 }
 
-export function randomHex(bytes = 24) {
+export function randomBytes(bytes = 24) {
     const buf = new Uint8Array(bytes);
     crypto.getRandomValues(buf);
-    return Array.from(buf).map((b) => b.toString(16).padStart(2, '0')).join('');
+    return buf;
+}
+
+export function randomHex(bytes = 24) {
+    return Array.from(randomBytes(bytes)).map((b) => b.toString(16).padStart(2, '0')).join('');
 }
 
 function b64encode(bytes) {
@@ -62,7 +66,7 @@ function b64decode(str) {
     return out;
 }
 
-export async function hashPassword(password, saltB64, iterations = 120000) {
+export async function hashPassword(password, saltB64, iterations = 100000) {
     const enc = new TextEncoder();
     const salt = b64decode(saltB64);
     const key = await crypto.subtle.importKey('raw', enc.encode(password), 'PBKDF2', false, ['deriveBits']);
@@ -191,7 +195,7 @@ export async function saveUser(env, user) {
 }
 
 export async function createUser(env, { username, password, displayName }) {
-    const salt = randomHex(16);
+    const salt = b64encode(randomBytes(16));
     const passwordHash = await hashPassword(password, salt);
     const user = {
         v: 1,
@@ -200,7 +204,7 @@ export async function createUser(env, { username, password, displayName }) {
         displayName: (displayName || username).slice(0, 40),
         salt,
         passwordHash,
-        iterations: 120000,
+        iterations: 100000,
         createdAt: Date.now(),
     };
     await saveUser(env, user);
@@ -209,7 +213,7 @@ export async function createUser(env, { username, password, displayName }) {
 
 export async function verifyUserPassword(user, password) {
     if (!user || !user.salt || !user.passwordHash) return false;
-    const hash = await hashPassword(password, user.salt, user.iterations || 120000);
+    const hash = await hashPassword(password, user.salt, Math.min(user.iterations || 100000, 100000));
     return safeEqual(hash, user.passwordHash);
 }
 
