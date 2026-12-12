@@ -337,33 +337,50 @@ export async function withAdminSession(env, fn) {
 
 /* ---------------- 只读分享（订阅）页 ---------------- */
 
+async function hmacHex(secret, message) {
+    const enc = new TextEncoder();
+    const key = await crypto.subtle.importKey(
+        'raw',
+        enc.encode(String(secret || '')),
+        { name: 'HMAC', hash: 'SHA-256' },
+        false,
+        ['sign']
+    );
+    const sig = await crypto.subtle.sign('HMAC', key, enc.encode(String(message)));
+    return Array.from(new Uint8Array(sig)).map((b) => b.toString(16).padStart(2, '0')).join('');
+}
+
+/**
+ * 分享令牌 = uid + "." + HMAC(shareSecret, uid) 前 24 位
+ * 无状态：不写映射表，换链接只改 shareSecret，旧链接立刻失效。
+ */
+export async function shareTokenFor(user) {
+    if (!user || !user.shareEnabled || !user.shareSecret) return '';
+    const sig = await hmacHex(user.shareSecret, user.uid);
+    return `${user.uid}.${sig.slice(0, 24)}`;
+}
+
 export async function getShareUser(env, token) {
-    if (!token || !/^[a-z0-9]{8,64}$/i.test(token)) return null;
-    const uid = await db(env).get(`manage@member@share@${token}`);
-    if (!uid) return null;
-    const user = await getUserByUid(env, uid);
-    if (!user || !user.shareEnabled || user.shareToken !== token) return null;
+    const m = /^([a-f0-9]{16})\.([a-f0-9]{24})$/i.exec(String(token || ''));
+    if (!m) return null;
+    const user = await getUserByUid(env, m[1].toLowerCase());
+    if (!user || !user.shareEnabled || !user.shareSecret) return null;
+    const expected = await shareTokenFor(user);
+    if (!safeEqual(expected, String(token).toLowerCase())) return null;
     return user;
 }
 
 export async function setShareToken(env, user, { enabled, rotate }) {
-    const oldToken = user.shareToken || '';
-    let token = user.shareToken || '';
     if (enabled === false) {
         user.shareEnabled = false;
-        user.shareToken = '';
-        token = '';
-    } else {
-        if (!token || rotate) {
-            token = randomHex(16);
-            user.shareToken = token;
-            await db(env).put(`manage@member@share@${token}`, user.uid);
-        }
-        user.shareEnabled = true;
+        user.shareSecret = '';
+        await saveUser(env, user);
+        return '';
     }
-    if (oldToken && oldToken !== token) {
-        try { await db(env).delete(`manage@member@share@${oldToken}`); } catch (e) {}
+    if (!user.shareSecret || rotate) {
+        user.shareSecret = randomHex(16);
     }
+    user.shareEnabled = true;
     await saveUser(env, user);
-    return token;
+    return shareTokenFor(user);
 }

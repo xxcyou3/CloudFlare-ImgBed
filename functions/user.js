@@ -355,9 +355,9 @@ pre.docs{white-space:pre-wrap;word-break:break-all;background:#0f0f14;border:1px
       .then(function(d){ toast('已创建 '+d.link.fullUrl); $('linkAlias').value=''; loadLinks(); })
       .catch(function(e){ toast(e.message); });
   };
-  $('shareOn').onclick=function(){ api('/api/u/share',{method:'POST',body:JSON.stringify({enabled:true})}).then(function(d){ share=d; renderShare(); toast('分享已开启'); }).catch(function(e){toast(e.message);}); };
-  $('shareRotate').onclick=function(){ if(!confirm('重新生成后，旧分享链接会立即失效，确定？')) return; api('/api/u/share',{method:'POST',body:JSON.stringify({enabled:true,rotate:true})}).then(function(d){ share=d; renderShare(); toast('已重新生成'); }).catch(function(e){toast(e.message);}); };
-  $('shareOff').onclick=function(){ api('/api/u/share',{method:'POST',body:JSON.stringify({enabled:false})}).then(function(d){ share=d; renderShare(); toast('已关闭'); }).catch(function(e){toast(e.message);}); };
+  $('shareOn').onclick=function(){ api('/api/u/share',{method:'POST',body:JSON.stringify({enabled:true})}).then(function(){ return loadShare(); }).then(function(){ toast('分享已开启'); }).catch(function(e){toast(e.message);}); };
+  $('shareRotate').onclick=function(){ if(!confirm('重新生成后，旧分享链接会立即失效，确定？')) return; api('/api/u/share',{method:'POST',body:JSON.stringify({enabled:true,rotate:true})}).then(function(){ return loadShare(); }).then(function(){ toast('已重新生成'); }).catch(function(e){toast(e.message);}); };
+  $('shareOff').onclick=function(){ api('/api/u/share',{method:'POST',body:JSON.stringify({enabled:false})}).then(function(){ return loadShare(); }).then(function(){ toast('已关闭'); }).catch(function(e){toast(e.message);}); };
   $('shareCopy').onclick=function(){ if(!$('shareUrl').value){ toast('还没开启'); return; } copyText($('shareUrl').value); };
   boot();
 })();
