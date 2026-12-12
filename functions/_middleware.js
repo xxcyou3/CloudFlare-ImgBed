@@ -54,17 +54,20 @@ const MEMBER_NAV = `<script>(function(){
 // 首页「用户模式」区块：登录后在 #app 之前插入一块用户主页（名字/统计/最近文件/快捷入口），
 // 未登录完全不渲染 → 首页保持原本的游客上传页。
 const USERHOME = `<style id="qlaHomeCss">
-#qlaHome{display:none;padding:16px 14px 4px;font-family:Avenir,Helvetica,Arial,'PingFang SC','Microsoft YaHei',sans-serif}
-#qlaHome .qh-card{max-width:1000px;margin:0 auto;background:#ffffff;border:1px solid #e4e7ed;border-radius:15px;padding:15px 16px;box-shadow:0 6px 22px rgba(0,0,0,.06)}
+#qlaHome{display:none;padding:16px 14px 2px;font-family:Avenir,Helvetica,Arial,'PingFang SC','Microsoft YaHei',sans-serif}
+#qlaHome .qh-card{max-width:1000px;margin:0 auto;background:#ffffff;border:1px solid #e4e7ed;border-radius:15px;padding:0;overflow:hidden;box-shadow:0 6px 22px rgba(0,0,0,.06)}
 html.dark #qlaHome .qh-card{background:#18181b;border-color:#242428;box-shadow:0 6px 22px rgba(0,0,0,.4)}
-#qlaHome .qh-head{display:flex;align-items:center;gap:11px;flex-wrap:wrap}
+#qlaHome .qh-bar{height:3px;background:linear-gradient(90deg,#4a5d9b,#8e6cb8,#4a5d9b)}
+#qlaHome .qh-top{display:flex;align-items:center;gap:11px;flex-wrap:wrap;padding:14px 16px 10px}
 #qlaHome .qh-av{width:44px;height:44px;border-radius:50%;background:#4a5d9b;color:#fff;display:flex;align-items:center;justify-content:center;font-size:19px;font-weight:600;flex:0 0 auto;text-transform:uppercase}
-#qlaHome .qh-id{flex:1 1 150px;min-width:0}
-#qlaHome .qh-hi{font-size:17px;font-weight:600;color:#303133;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#qlaHome .qh-id{flex:1 1 140px;min-width:0}
+#qlaHome .qh-hi{font-size:16.5px;font-weight:600;color:#303133;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 html.dark #qlaHome .qh-hi{color:#fafafa}
 #qlaHome .qh-hi b{color:#4a5d9b}
 html.dark #qlaHome .qh-hi b{color:#a9b8e8}
-#qlaHome .qh-sub{margin-top:3px;font-size:12px;color:#909399;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#qlaHome .qh-role{display:inline-flex;align-items:center;height:19px;padding:0 8px;margin-left:7px;border-radius:999px;background:rgba(74,93,155,.14);border:1px solid rgba(74,93,155,.4);color:#4a5d9b;font-size:11px;font-weight:600;vertical-align:2px;letter-spacing:.3px}
+html.dark #qlaHome .qh-role{background:rgba(74,93,155,.28);border-color:rgba(120,140,200,.55);color:#c3cfee}
+#qlaHome .qh-sub{margin-top:4px;font-size:12px;color:#909399;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 html.dark #qlaHome .qh-sub{color:#a1a1aa}
 #qlaHome .qh-btns{display:flex;gap:7px;flex:0 0 auto}
 #qlaHome .qh-btn{display:inline-flex;align-items:center;justify-content:center;height:32px;padding:0 14px;border-radius:8px;border:1px solid #dcdfe6;background:#fff;color:#606266;font-size:12.5px;font-family:inherit;text-decoration:none;cursor:pointer;white-space:nowrap}
@@ -73,40 +76,66 @@ html.dark #qlaHome .qh-btn{background:#1f1f22;border-color:#3a3a3f;color:#d4d4d8
 html.dark #qlaHome .qh-btn:hover{border-color:#4a5d9b;color:#a9b8e8}
 #qlaHome .qh-btn.main{background:#4a5d9b;border-color:#4a5d9b;color:#fff}
 #qlaHome .qh-btn.main:hover{background:#53649c;border-color:#53649c;color:#fff}
-#qlaHome .qh-sec{margin-top:14px;padding-top:12px;border-top:1px solid #ebeef5}
-html.dark #qlaHome .qh-sec{border-top-color:#26262b}
-#qlaHome .qh-sec-t{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12.5px;color:#909399;margin-bottom:9px}
-html.dark #qlaHome .qh-sec-t{color:#a1a1aa}
-#qlaHome .qh-sec-t a{color:#4a5d9b;text-decoration:none;font-size:12px}
-html.dark #qlaHome .qh-sec-t a{color:#a9b8e8}
-#qlaHome .qh-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(80px,1fr));gap:8px}
-#qlaHome .qh-cell{position:relative;display:block;aspect-ratio:1/1;border-radius:10px;overflow:hidden;background:#f5f7fa;border:1px solid #ebeef5;text-decoration:none}
-html.dark #qlaHome .qh-cell{background:#111113;border-color:#26262b}
-#qlaHome .qh-cell img{width:100%;height:100%;object-fit:cover;display:block}
-#qlaHome .qh-ico{width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:26px;color:#a9b8e8;background:linear-gradient(135deg,#eef1f8,#e3e8f5)}
-html.dark #qlaHome .qh-ico{background:linear-gradient(135deg,#1c1c22,#262a34)}
-#qlaHome .qh-empty{font-size:12.5px;color:#909399;padding:6px 0}
+#qlaHome .qh-stats{display:flex;gap:8px;flex-wrap:wrap;padding:0 16px 13px}
+#qlaHome .qh-chip{display:inline-flex;align-items:baseline;gap:5px;padding:6px 11px;border-radius:8px;background:#f5f6f8;border:1px solid #ebeef5;font-size:12px;color:#909399}
+html.dark #qlaHome .qh-chip{background:#1c1c22;border-color:#2a2a33;color:#a1a1aa}
+#qlaHome .qh-chip b{font-size:14px;font-weight:600;color:#303133}
+html.dark #qlaHome .qh-chip b{color:#fafafa}
+#qlaHome .qh-sec{border-top:1px solid #ebeef5;padding:12px 16px 14px}
+html.dark #qlaHome .qh-sec{border-top-color:#242428}
+#qlaHome .qh-secHead{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:9px}
+#qlaHome .qh-secTitle{font-size:13px;font-weight:600;color:#303133}
+html.dark #qlaHome .qh-secTitle{color:#d4d4d8}
+#qlaHome .qh-more{font-size:12px;color:#4a5d9b;text-decoration:none}
+#qlaHome .qh-more:hover{text-decoration:underline}
+html.dark #qlaHome .qh-more{color:#a9b8e8}
+#qlaHome .qh-row{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid #f2f3f5;flex-wrap:wrap}
+#qlaHome .qh-row:first-child{border-top:0}
+html.dark #qlaHome .qh-row{border-top-color:#232329}
+#qlaHome .qh-th{width:38px;height:38px;border-radius:9px;flex:0 0 auto;background:#f2f3f5;display:flex;align-items:center;justify-content:center;font-size:16px;overflow:hidden;color:#909399;text-decoration:none}
+html.dark #qlaHome .qh-th{background:#1c1c22;color:#a1a1aa}
+#qlaHome .qh-th img{width:100%;height:100%;object-fit:cover;display:block}
+#qlaHome .qh-file{flex:1 1 150px;min-width:0}
+#qlaHome .qh-fname{font-size:13px;color:#303133;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-decoration:none;display:block}
+#qlaHome .qh-fname:hover{color:#4a5d9b}
+html.dark #qlaHome .qh-fname{color:#e4e4e7}
+html.dark #qlaHome .qh-fname:hover{color:#a9b8e8}
+#qlaHome .qh-fmeta{margin-top:3px;font-size:11.5px;color:#a8abb2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html.dark #qlaHome .qh-fmeta{color:#71717a}
+#qlaHome .qh-acts{display:flex;gap:6px;flex:0 0 auto}
+#qlaHome .qh-mini{height:26px;padding:0 10px;border-radius:7px;border:1px solid #dcdfe6;background:#fff;color:#606266;font-size:11.5px;font-family:inherit;cursor:pointer}
+#qlaHome .qh-mini:hover{border-color:#4a5d9b;color:#4a5d9b}
+html.dark #qlaHome .qh-mini{background:#1f1f22;border-color:#3a3a3f;color:#d4d4d8}
+html.dark #qlaHome .qh-mini:hover{border-color:#4a5d9b;color:#a9b8e8}
+#qlaHome .qh-empty{padding:16px 0 4px;font-size:12.5px;color:#a8abb2;text-align:center}
 html.dark #qlaHome .qh-empty{color:#71717a}
-@media (max-width:520px){#qlaHome .qh-btns{flex:1 1 100%;justify-content:flex-end;margin-top:2px}}
+@media(max-width:560px){#qlaHome .qh-acts{flex:1 1 100%;justify-content:flex-end;margin-top:-2px}}
 </style>
-<div id="qlaHome"><div class="qh-card">
-  <div class="qh-head">
-    <div class="qh-av" id="qhAv">U</div>
-    <div class="qh-id">
-      <div class="qh-hi">你好，<b id="qhName">用户</b></div>
-      <div class="qh-sub" id="qhSub"></div>
+<div id="qlaHome">
+  <div class="qh-card">
+    <div class="qh-bar"></div>
+    <div class="qh-top">
+      <div class="qh-av" id="qhAv">U</div>
+      <div class="qh-id">
+        <div class="qh-hi">你好，<b id="qhName">-</b><span class="qh-role">用户模式</span></div>
+        <div class="qh-sub" id="qhSub">正在读取你的信息…</div>
+      </div>
+      <div class="qh-btns">
+        <a class="qh-btn main" href="/user">我的后台</a>
+        <button class="qh-btn" id="qhQuit" type="button">退出</button>
+      </div>
     </div>
-    <div class="qh-btns">
-      <a class="qh-btn main" href="/user">我的后台</a>
-      <button class="qh-btn" id="qhQuit" type="button">退出</button>
+    <div class="qh-stats" id="qhStats"></div>
+    <div class="qh-sec">
+      <div class="qh-secHead">
+        <span class="qh-secTitle">我的上传记录</span>
+        <a class="qh-more" href="/user">全部文件 ›</a>
+      </div>
+      <div id="qhList"></div>
+      <div class="qh-empty" id="qhEmpty" style="display:none">还没有上传过文件。下面就是上传区，传完这里会立刻出现。</div>
     </div>
   </div>
-  <div class="qh-sec">
-    <div class="qh-sec-t"><span>我的最近上传</span><a href="/user">全部文件 ›</a></div>
-    <div class="qh-grid" id="qhGrid"></div>
-    <div class="qh-empty" id="qhEmpty" style="display:none">还没有上传过文件，下面就是上传区。</div>
-  </div>
-</div></div>
+</div>
 <script>(function(){
   var box = document.getElementById('qlaHome');
   function $(id){ return document.getElementById(id); }
@@ -116,6 +145,13 @@ html.dark #qlaHome .qh-empty{color:#71717a}
     var u = ['KB','MB','GB','TB'], i = -1;
     do { n = n / 1024; i++; } while (n >= 1024 && i < u.length - 1);
     return n.toFixed(1) + ' ' + u[i];
+  }
+  function fmtTime(ms){
+    var t = Number(ms) || 0;
+    if (!t) return '';
+    var d = new Date(t);
+    function pad(x){ return x < 10 ? '0' + x : '' + x; }
+    return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()) + ' ' + pad(d.getHours()) + ':' + pad(d.getMinutes());
   }
   function mount(){
     var app = document.getElementById('app');
@@ -127,55 +163,104 @@ html.dark #qlaHome .qh-empty{color:#71717a}
     if (t.indexOf('image') === 0) return true;
     return /\.(png|jpe?g|gif|webp|bmp|svg|avif)$/i.test(String(f.name || ''));
   }
+  function copyText(text){
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(text).catch(function(){});
+      return;
+    }
+    var ta = document.createElement('textarea');
+    ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); } catch (e) {}
+    document.body.removeChild(ta);
+  }
   function render(d){
-    var u = d.user, st = d.stats;
+    var u = d.user, st = d.stats || {};
     $('qhAv').textContent = (u.displayName || u.username || 'U').slice(0, 1);
     $('qhName').textContent = u.displayName || u.username;
-    var parts = [st.fileCount + ' 个文件', fmtSize(st.totalSize)];
-    if (st.aliasCount) parts.push(st.aliasCount + ' 条固定链接');
-    if (st.shareEnabled) parts.push('分享已开启');
+    var parts = ['已登录'];
+    if (st.lastUploadAt) parts.push('最近上传 ' + fmtTime(st.lastUploadAt));
     $('qhSub').textContent = parts.join(' · ');
 
-    var grid = $('qhGrid');
-    grid.innerHTML = '';
-    var list = (d.recent || []).slice(0, 12);
+    var chips = [
+      ['文件', (st.fileCount || 0) + ' 个'],
+      ['占用', fmtSize(st.totalSize)],
+      ['固定链接', (st.aliasCount || 0) + ' 条'],
+      ['分享', st.shareEnabled ? '已开启' : '未开启']
+    ];
+    var hs = '';
+    for (var c = 0; c < chips.length; c++) {
+      hs += '<span class="qh-chip"><b>' + chips[c][1] + '</b>' + chips[c][0] + '</span>';
+    }
+    $('qhStats').innerHTML = hs;
+
+    var list = (d.recent || []).slice(0, 6);
+    var wrap = $('qhList');
+    wrap.innerHTML = '';
     $('qhEmpty').style.display = list.length ? 'none' : 'block';
     for (var i = 0; i < list.length; i++) {
-      var f = list[i];
-      var a = document.createElement('a');
-      a.className = 'qh-cell';
-      a.href = f.url;
-      a.target = '_blank';
-      a.rel = 'noopener';
-      a.title = f.name;
-      if (isImage(f)) {
-        var img = document.createElement('img');
-        img.src = f.url;
-        img.loading = 'lazy';
-        img.alt = f.name;
-        a.appendChild(img);
-      } else {
-        var ic = document.createElement('span');
-        ic.className = 'qh-ico';
-        ic.textContent = '📄';
-        a.appendChild(ic);
-      }
-      grid.appendChild(a);
+      (function(f){
+        var row = document.createElement('div');
+        row.className = 'qh-row';
+
+        var th = document.createElement('a');
+        th.className = 'qh-th';
+        th.href = f.url; th.target = '_blank'; th.rel = 'noopener';
+        if (isImage(f)) {
+          var img = document.createElement('img');
+          img.src = f.url; img.loading = 'lazy'; img.alt = f.name;
+          th.appendChild(img);
+        } else {
+          th.textContent = '\uD83D\uDCC4';
+        }
+
+        var info = document.createElement('div');
+        info.className = 'qh-file';
+        var nm = document.createElement('a');
+        nm.className = 'qh-fname'; nm.href = f.url; nm.target = '_blank';
+        nm.rel = 'noopener'; nm.textContent = f.name || f.id; nm.title = f.name || '';
+        var meta = document.createElement('div');
+        meta.className = 'qh-fmeta';
+        var metaParts = [];
+        if (f.size) metaParts.push(fmtSize(f.size));
+        if (f.at) metaParts.push(fmtTime(f.at));
+        meta.textContent = metaParts.join(' · ');
+        info.appendChild(nm); info.appendChild(meta);
+
+        var acts = document.createElement('div');
+        acts.className = 'qh-acts';
+        var bOpen = document.createElement('button');
+        bOpen.className = 'qh-mini'; bOpen.type = 'button'; bOpen.textContent = '打开';
+        bOpen.addEventListener('click', function(){ window.open(f.url, '_blank', 'noopener'); });
+        var bCopy = document.createElement('button');
+        bCopy.className = 'qh-mini'; bCopy.type = 'button'; bCopy.textContent = '复制链接';
+        bCopy.addEventListener('click', function(){
+          copyText(location.origin + f.url);
+          bCopy.textContent = '已复制';
+          setTimeout(function(){ bCopy.textContent = '复制链接'; }, 1500);
+        });
+        acts.appendChild(bOpen); acts.appendChild(bCopy);
+
+        row.appendChild(th); row.appendChild(info); row.appendChild(acts);
+        wrap.appendChild(row);
+      })(list[i]);
     }
-    box.style.display = 'block';
-    mount();
   }
-  function hide(){
-    box.style.display = 'none';
-    if (box.parentNode) box.parentNode.removeChild(box);
+  function drop(){
+    if (box && box.parentNode) box.parentNode.removeChild(box);
   }
   function load(){
-    return fetch('/api/u/home?cb=' + Date.now(), { credentials: 'include', cache: 'no-store' })
-      .then(function(r){ if (!r.ok) throw new Error('guest'); return r.json(); })
-      .then(function(d){ if (d && d.ok) render(d); else hide(); })
-      .catch(function(){ hide(); });
+    fetch('/api/u/home?cb=' + Date.now(), { credentials: 'include', cache: 'no-store' })
+      .then(function(r){ if (!r.ok) throw r; return r.json(); })
+      .then(function(d){
+        if (!d || !d.ok || !d.user) { drop(); return; }
+        render(d);
+        box.style.display = 'block';
+        mount();
+      })
+      .catch(function(){ drop(); });
   }
-  $('qhQuit').addEventListener('click', function(){
+  if ($('qhQuit')) $('qhQuit').addEventListener('click', function(){
     fetch('/api/u/logout', { method: 'POST', credentials: 'include' })
       .catch(function(){})
       .then(function(){
@@ -183,7 +268,6 @@ html.dark #qlaHome .qh-empty{color:#71717a}
         location.reload();
       });
   });
-  // 首页上传完成后刷新（上游前端走 XHR；fetch 也兜一下）
   var OX = window.XMLHttpRequest;
   if (OX && OX.prototype && !window.__qlaXhrHooked) {
     window.__qlaXhrHooked = 1;

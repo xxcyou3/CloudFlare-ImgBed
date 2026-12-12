@@ -38,6 +38,7 @@ export async function onRequestGet(context) {
             aliasCount: aliases.length,
             shareEnabled: !!shareToken,
             shareUrl: shareToken ? `${origin}/g/${shareToken}` : '',
+            lastUploadAt: sorted.length ? (Number(sorted[0].at) || 0) : 0,
         },
         recent: sorted.slice(0, 6).map((f) => ({
             id: f.id,
