@@ -13,6 +13,9 @@ export async function onRequestGet(context) {
         enabled: !!token,
         token,
         url: token ? `${origin}/g/${token}` : '',
+        dbg: 'v4',
+        uid: user.uid,
+        token2: await shareTokenFor(user),
     });
 }
 
@@ -32,5 +35,8 @@ export async function onRequestPost(context) {
         enabled: enabled && !!token,
         token: token || '',
         url: token ? `${origin}/g/${token}` : '',
+        dbg: 'v4',
+        uid: member.user.uid,
+        token2: await shareTokenFor(member.user),
     });
 }
