@@ -145,7 +145,7 @@ pre.docs{white-space:pre-wrap;word-break:break-all;background:rgba(15,15,17,.55)
 </div>
 <div class="auth" id="auth" style="display:none">
   <div class="card">
-    <div class="brand" style="margin-bottom:14px"><a class="back" href="/" title="返回图床">&#8592;</a><span id="authTitle">登录</span></div>
+    <div class="brand" style="margin-bottom:14px"><a class="back" href="/" title="返回图床">&#8592;</a><span id="authTitle">用户中心</span></div>
     <div class="seg"><button id="segLogin" class="on">登录</button><button id="segReg">注册</button></div>
     <form id="loginForm">
       <label>用户名</label><input type="text" id="loginUser" autocomplete="username">
