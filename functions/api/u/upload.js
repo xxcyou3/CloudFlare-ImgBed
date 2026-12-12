@@ -46,7 +46,8 @@ export async function onRequestPost(context) {
     u.pathname = '/upload';
     u.search = '';
     u.searchParams.set('responseFormat', 'object');
-    if (customRaw) u.searchParams.set('uploadNameType', 'origin');
+    // 统一使用原名（重名由上游自动加 (1) 后缀），避免 长串时间戳前缀
+    u.searchParams.set('uploadNameType', 'origin');
     if (safeFolder) u.searchParams.set('uploadFolder', safeFolder);
     if (channel) u.searchParams.set('uploadChannel', channel);
 
