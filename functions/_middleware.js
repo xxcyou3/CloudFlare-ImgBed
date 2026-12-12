@@ -171,23 +171,36 @@ const USERHOME = `<style id="qlaHomeCss">
     }
   }
   var busy=false;
+  // 放在 #app 之前（body 级），Vue 不会碰它；页面顺序：用户信息 → 站点标题 → 上传区
   function place(){
     if (box.__qlaGone) return true;
     var app = document.getElementById('app');
-    if (!app) return false;
-    var cont = app.querySelector('.container');
-    if (!cont) return false;
-    if (box.parentNode === cont) return true;
-    var hdr = cont.querySelector('.header');
-    if (hdr && hdr.parentNode === cont) cont.insertBefore(box, hdr.nextSibling);
-    else cont.insertBefore(box, cont.firstChild);
+    if (!app || !app.parentNode) return false;
+    if (box.nextElementSibling === app && box.parentNode === app.parentNode) return true;
+    app.parentNode.insertBefore(box, app);
     return true;
   }
-  var guardN = 0;
-  var guardTimer = setInterval(function(){
-    place();
-    if (++guardN > 24) clearInterval(guardTimer);
-  }, 300);
+  // 版权条排到最底部（历史记录之后）
+  function fixFooter(){
+    var cont = document.querySelector('#app .container');
+    if (!cont) return;
+    var ft = cont.querySelector('.page-footer');
+    if (ft && ft.nextElementSibling) cont.appendChild(ft);
+  }
+  var pend = false;
+  function schedule(){
+    if (pend) return;
+    pend = true;
+    setTimeout(function(){ pend = false; try { place(); fixFooter(); } catch (e) {} }, 200);
+  }
+  try {
+    var mo = new MutationObserver(schedule);
+    mo.observe(document.documentElement, { childList: true, subtree: true });
+  } catch (e) {}
+  var kick = 0, kickTimer = setInterval(function(){
+    place(); fixFooter();
+    if (++kick > 20) clearInterval(kickTimer);
+  }, 400);
   function load(){
     if (busy) return; busy=true;
     fetch('/api/u/home?cb='+Date.now(), { credentials:'include', cache:'no-store' })
