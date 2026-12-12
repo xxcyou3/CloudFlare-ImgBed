@@ -89,6 +89,9 @@ const USERHOME = `<style id="qlaHomeCss">
 #qlaHome .qh-mini:hover{color:var(--el-color-primary);background:var(--el-fill-color-light)}
 #qlaHome .qh-empty{padding:13px 0 6px;font-size:12px;color:var(--el-text-color-secondary);text-align:center}
 @media(max-width:520px){#qlaHome .qh-acts .qh-mini:first-child{display:none}}
+body.qla-user #qlaHome{flex:0 0 auto;margin:0 0 12px}
+body.qla-user #app .upload-home{height:auto;min-height:100vh}
+body.qla-user #app .upload-form{flex:0 0 auto;top:0}
 </style>
 <div id="qlaHome">
   <div class="qh-inner">
@@ -209,7 +212,9 @@ const USERHOME = `<style id="qlaHomeCss">
     fetch('/api/u/home?cb='+Date.now(), { credentials:'include', cache:'no-store' })
       .then(function(r){ if(!r.ok) throw new Error('guest'); return r.json(); })
       .then(function(d){
-        render(d); place(); box.style.display='block'; busy=false;
+        render(d); place();
+        try { document.body.classList.add('qla-user'); } catch (e) {}
+        box.style.display='block'; busy=false;
       })
       .catch(function(){
         busy=false; box.__qlaGone=1; box.style.display='none';
