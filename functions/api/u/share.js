@@ -13,12 +13,6 @@ export async function onRequestGet(context) {
         enabled: !!token,
         token,
         url: token ? `${origin}/g/${token}` : '',
-        _dbg: {
-            sessUid: member.uid,
-            memberUserUid: member.user && member.user.uid,
-            freshUid: fresh && fresh.uid,
-            secret16: String(fresh && fresh.shareSecret || '').slice(0, 16),
-        },
     });
 }
 
@@ -41,11 +35,5 @@ export async function onRequestPost(context) {
         enabled: !!token,
         token: token || '',
         url: token ? `${origin}/g/${token}` : '',
-        _dbg: {
-            sessUid: member.uid,
-            memberUserUid: member.user && member.user.uid,
-            freshUid: fresh && fresh.uid,
-            secret16: String(fresh && fresh.shareSecret || '').slice(0, 16),
-        },
     });
 }
