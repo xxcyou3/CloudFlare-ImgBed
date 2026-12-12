@@ -171,13 +171,16 @@ const USERHOME = `<style id="qlaHomeCss">
     }
   }
   var busy=false;
-  // 放在 #app 之前（body 级），Vue 不会碰它；页面顺序：用户信息 → 站点标题 → 上传区
+  // 放进 upload-home 内部、站点 header 之后（上传卡片之前）：
+  // 避开右上角那些固定悬浮的主题/更多菜单按钮，不会和它们重叠；随内容流上下移动。
   function place(){
     if (box.__qlaGone) return true;
-    var app = document.getElementById('app');
-    if (!app || !app.parentNode) return false;
-    if (box.nextElementSibling === app && box.parentNode === app.parentNode) return true;
-    app.parentNode.insertBefore(box, app);
+    var uh = document.querySelector('#app .upload-home');
+    if (!uh) return false;
+    var hdr = uh.querySelector('.header');
+    if (!hdr) return false;
+    if (box.parentNode === uh && box.previousElementSibling === hdr) return true;
+    uh.insertBefore(box, hdr.nextSibling);
     return true;
   }
   // 版权条排到最底部（历史记录之后）
