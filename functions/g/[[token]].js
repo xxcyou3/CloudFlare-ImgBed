@@ -5,6 +5,7 @@ const page = `<!doctype html>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
 <title>文件分享</title>
+<script>(function(){var d=false;try{var raw=localStorage.getItem('vuex');var v=raw?JSON.parse(raw):null;if(v&&v.cusDarkMode&&v.useDarkMode!==null&&v.useDarkMode!==undefined){d=!!v.useDarkMode}else{var m=window.matchMedia('(prefers-color-scheme: dark)').matches;if(m){d=true}else{var h=(new Date()).getHours();d=(h>=22||h<6)}}}catch(e){var m2=window.matchMedia('(prefers-color-scheme: dark)').matches;d=!!m2}document.documentElement.className=d?'dark':'';})()</script>
 <style>
 :root{color-scheme:dark;--primary:#4a5d9b;--primary-hover:#53649c;--primary-soft:rgba(74,93,155,.18);
 --bg:#0f0f0f;--card:#18181b;--card-line:#242428;--input-line:#2c2c30;
@@ -43,6 +44,18 @@ background:var(--primary);color:#fff;font-size:13.5px;font-weight:600}
 .empty{text-align:center;color:var(--dim);padding:56px 20px;font-size:13px;border-radius:var(--r-card);
 background:var(--card);border:1px dashed #2f2f35}
 .foot{text-align:center;color:var(--dim);font-size:11.5px;margin-top:34px}
+html:not(.dark){color-scheme:light;
+--bg:#f5f6f8;--card:#ffffff;--card-line:#e4e7ed;--input-line:#dcdfe6;
+--text:#303133;--regular:#606266;--muted:#909399;--dim:#a8abb2;--ok:#529b2e;
+--primary-soft:rgba(74,93,155,.14)}
+html:not(.dark) body:before{filter:none;opacity:.42}
+html:not(.dark) body:after{background:linear-gradient(180deg,rgba(248,249,251,.9),rgba(248,249,251,.95))}
+html:not(.dark) a{color:#4a5d9b}
+html:not(.dark) .card:hover{border-color:#c8ccd4}
+html:not(.dark) .thumb{background:#f2f3f5}
+html:not(.dark) .fileicon{color:#4a5d9b;background:linear-gradient(135deg,#eef1f8,#e2e8f5)}
+html:not(.dark) .empty{border-color:#dcdfe6}
+html:not(.dark) .more{box-shadow:0 6px 18px rgba(74,93,155,.24)}
 </style>
 </head>
 <body>

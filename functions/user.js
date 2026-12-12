@@ -5,6 +5,7 @@ const page = `<!doctype html>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
 <title>用户中心 · 图床</title>
+<script>(function(){var d=false;try{var raw=localStorage.getItem('vuex');var v=raw?JSON.parse(raw):null;if(v&&v.cusDarkMode&&v.useDarkMode!==null&&v.useDarkMode!==undefined){d=!!v.useDarkMode}else{var m=window.matchMedia('(prefers-color-scheme: dark)').matches;if(m){d=true}else{var h=(new Date()).getHours();d=(h>=22||h<6)}}}catch(e){var m2=window.matchMedia('(prefers-color-scheme: dark)').matches;d=!!m2}document.documentElement.className=d?'dark':'';})()</script>
 <style>
 :root{color-scheme:dark;--primary:#4a5d9b;--primary-hover:#53649c;--primary-soft:rgba(74,93,155,.18);
 --bg:#0f0f0f;--card:#18181b;--card-line:#242428;--input:#1f1f22;--input-line:#3a3a3f;--input-hover:#4a4a52;
@@ -110,6 +111,38 @@ color:var(--text);font-size:13px;transition:.22s;z-index:99;max-width:86vw;text-
  .item{flex-wrap:wrap}
  .acts{width:100%;justify-content:flex-start}
 }
+html:not(.dark){color-scheme:light;
+--bg:#f5f6f8;--card:#ffffff;--card-line:#e4e7ed;--input:#ffffff;--input-line:#dcdfe6;--input-hover:#c0c4cc;
+--text:#303133;--regular:#606266;--muted:#909399;--dim:#a8abb2;--danger:#d9534f;--ok:#529b2e;
+--primary-soft:rgba(74,93,155,.14)}
+html:not(.dark) body:before{filter:none;opacity:.42}
+html:not(.dark) body:after{background:linear-gradient(180deg,rgba(248,249,251,.9),rgba(248,249,251,.95))}
+html:not(.dark) a{color:#4a5d9b}
+html:not(.dark) a:hover{color:#2f3f74}
+html:not(.dark) .who a{background:#f2f3f5}
+html:not(.dark) .who a:hover{border-color:var(--primary);color:#4a5d9b}
+html:not(.dark) .tabs button:not(.on){background:#f2f3f5}
+html:not(.dark) .tabs button:not(.on):hover{color:var(--text);border-color:var(--input-hover)}
+html:not(.dark) .btn.ghost{background:#ffffff;color:var(--regular)}
+html:not(.dark) .btn.ghost:hover{background:#f2f3f5;color:var(--text)}
+html:not(.dark) .btn.danger{background:rgba(217,83,79,.1);border-color:rgba(217,83,79,.34);color:#c0453f}
+html:not(.dark) .btn.danger:hover{background:rgba(217,83,79,.18)}
+html:not(.dark) input[type=file]::file-selector-button{background:#f2f3f5;color:var(--regular)}
+html:not(.dark) .item{background:#ffffff}
+html:not(.dark) .item:hover{border-color:#c8ccd4;background:#fafbfc}
+html:not(.dark) .acts button{background:#f5f6f8;color:var(--regular)}
+html:not(.dark) .acts button:hover{background:#eceef1;border-color:var(--input-hover);color:var(--text)}
+html:not(.dark) .acts button:last-child:hover{background:rgba(217,83,79,.12);border-color:rgba(217,83,79,.45);color:#c0453f}
+html:not(.dark) .empty{background:#ffffff;border-color:#dcdfe6}
+html:not(.dark) .docs{background:#f7f8fa;border-color:#e4e7ed;color:#4a5568}
+html:not(.dark) .auth .card{background:#ffffff;border-color:#e4e7ed;box-shadow:0 18px 44px rgba(31,45,61,.13)}
+html:not(.dark) .auth .brand{color:var(--text)}
+html:not(.dark) .auth .brand .back{background:#f2f3f5}
+html:not(.dark) .seg{background:#f5f6f8}
+html:not(.dark) #toast{background:#ffffff;color:var(--text);box-shadow:0 8px 24px rgba(31,45,61,.16)}
+html:not(.dark) .fname a{color:#3a4a75}
+html:not(.dark) .fname a:hover{color:#4a5d9b}
+html:not(.dark) .dot{box-shadow:0 0 0 3px rgba(144,147,153,.16)}
 </style>
 </head>
 <body>
