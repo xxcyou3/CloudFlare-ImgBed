@@ -3,15 +3,50 @@ import { withProjectHeaders } from './utils/projectHeaders.js';
 // 首页右下角的「用户中心 · 登录」快捷入口（新增文件，不改上游前端）
 const MEMBER_ENTRY = `<div id="memberEntry" style="position:fixed;right:14px;bottom:18px;z-index:2147483000"><a href="/user" aria-label="用户中心" style="display:inline-flex;align-items:center;gap:7px;padding:10px 15px;border-radius:12px;background:#4a5d9b;border:1px solid rgba(255,255,255,.08);color:#fff;font:600 13px/1.1 Avenir,Helvetica,Arial,'PingFang SC','Microsoft YaHei',sans-serif;text-decoration:none;box-shadow:0 8px 24px rgba(0,0,0,.35)"><span style="font-size:14px;line-height:1">&#128100;</span><span>用户中心 · 登录</span></a></div>`;
 
-// 后台各页面左下角的「用户管理」入口（注册用户管理，新增页面 /admin/users）
+// 把「注册用户」挂进后台顶部的页面切换器（和文件管理/用户管理/系统设置同一排），不再用外置悬浮按钮
 const ADMIN_ROUTES = ['/dashboard', '/systemConfig', '/customerConfig', '/whiteliston', '/blockimg'];
 
-const ADMIN_ENTRY = `<div id="memberAdminEntry" style="position:fixed;left:14px;bottom:18px;z-index:2147483000"><a href="/admin/users" aria-label="用户管理" style="display:inline-flex;align-items:center;gap:7px;padding:10px 15px;border-radius:12px;background:#4a5d9b;border:1px solid rgba(255,255,255,.08);color:#fff;font:600 13px/1.1 Avenir,Helvetica,Arial,'PingFang SC','Microsoft YaHei',sans-serif;text-decoration:none;box-shadow:0 8px 24px rgba(0,0,0,.35)"><span style="font-size:14px;line-height:1">&#128101;</span><span>用户管理</span></a></div>`;
+const ADMIN_NAV = `<script>(function(){
+    function install(){
+        var sheet = document.querySelector('.page-switcher-sheet');
+        if (!sheet) return false;
+        if (sheet.querySelector('[data-qla="users"]')) return true;
+        var host = sheet.querySelector('.page-option-list') || sheet;
+        var src = host.querySelector('.page-option');
+        if (!src) return false;
+        var btn = src.cloneNode(true);
+        btn.setAttribute('data-qla', 'users');
+        btn.classList.remove('is-current');
+        btn.removeAttribute('aria-current');
+        var title = btn.querySelector('.page-switcher-title');
+        if (title) title.textContent = '注册用户';
+        var arrow = btn.querySelector('.page-switcher-arrow');
+        if (arrow && arrow.parentNode) arrow.parentNode.removeChild(arrow);
+        btn.addEventListener('click', function (ev) {
+            ev.preventDefault();
+            ev.stopPropagation();
+            window.location.href = '/admin/users';
+        }, true);
+        host.appendChild(btn);
+        var sw = sheet.closest('.page-switcher');
+        if (sw) sw.style.setProperty('--page-menu-count', String(host.querySelectorAll('.page-option').length));
+        return true;
+    }
+    install();
+    var mo = new MutationObserver(function () { install(); });
+    mo.observe(document.documentElement, { childList: true, subtree: true });
+    setTimeout(function () {
+        mo.disconnect();
+        install();
+        var sw = document.querySelector('.page-switcher');
+        if (sw) sw.style.setProperty('--page-menu-count', String(document.querySelectorAll('.page-option').length));
+    }, 4000);
+})();</` + `script>`;
 
 function injectAdminEntry(html) {
-    if (html.includes('id="memberAdminEntry"')) return html;
+    if (html.includes('data-qla="users"')) return html;
     const idx = html.lastIndexOf('</body>');
-    return idx === -1 ? html + ADMIN_ENTRY : html.slice(0, idx) + ADMIN_ENTRY + html.slice(idx);
+    return idx === -1 ? html + ADMIN_NAV : html.slice(0, idx) + ADMIN_NAV + html.slice(idx);
 }
 
 function injectMemberEntry(html) {
