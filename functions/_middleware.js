@@ -54,8 +54,8 @@ const MEMBER_NAV = `<script>(function(){
 // 首页「用户模式」区块：登录后在 #app 之前插入一块用户主页（名字/统计/最近文件/快捷入口），
 // 未登录完全不渲染 → 首页保持原本的游客上传页。
 const USERHOME = `<style id="qlaHomeCss">
-#qlaHome{display:none;position:relative;z-index:20;isolation:isolate;padding:8px 0 0;color:var(--el-text-color-primary);text-align:left;font-family:inherit}
-#qlaHome .qh-inner{max-width:900px;margin:0 auto;padding:0 16px}
+#qlaHome{display:none;box-sizing:border-box;position:relative;z-index:20;isolation:isolate;padding:6px 0 0;color:var(--el-text-color-primary);text-align:left;font-family:inherit}
+#qlaHome .qh-inner{max-width:900px;margin:0 auto;padding:0 20px;box-sizing:border-box}
 #qlaHome .qh-top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:0 0 8px}
 #qlaHome .qh-av{width:34px;height:34px;border-radius:50%;background:var(--el-color-primary);color:#fff;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:600;flex:0 0 auto;text-transform:uppercase}
 #qlaHome .qh-id{flex:1 1 130px;min-width:0}
@@ -171,21 +171,32 @@ const USERHOME = `<style id="qlaHomeCss">
     }
   }
   var busy=false;
-  function keepOnTop(){
-    var r=box.getBoundingClientRect();
-    if (r.top < -2) window.scrollTo(0, 0);
+  function place(){
+    if (box.__qlaGone) return true;
+    var app = document.getElementById('app');
+    if (!app) return false;
+    var cont = app.querySelector('.container');
+    if (!cont) return false;
+    if (box.parentNode === cont) return true;
+    var hdr = cont.querySelector('.header');
+    if (hdr && hdr.parentNode === cont) cont.insertBefore(box, hdr.nextSibling);
+    else cont.insertBefore(box, cont.firstChild);
+    return true;
   }
+  var guardN = 0;
+  var guardTimer = setInterval(function(){
+    place();
+    if (++guardN > 24) clearInterval(guardTimer);
+  }, 300);
   function load(){
     if (busy) return; busy=true;
     fetch('/api/u/home?cb='+Date.now(), { credentials:'include', cache:'no-store' })
       .then(function(r){ if(!r.ok) throw new Error('guest'); return r.json(); })
       .then(function(d){
-        render(d); box.style.display='block'; busy=false;
-        keepOnTop();
-        var n=0, t=setInterval(function(){ keepOnTop(); if(++n>8) clearInterval(t); }, 250);
+        render(d); place(); box.style.display='block'; busy=false;
       })
       .catch(function(){
-        busy=false; box.style.display='none';
+        busy=false; box.__qlaGone=1; box.style.display='none';
         if (box.parentNode) box.parentNode.removeChild(box);
       });
   }
