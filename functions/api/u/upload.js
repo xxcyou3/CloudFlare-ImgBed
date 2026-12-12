@@ -84,7 +84,7 @@ export async function onRequestPost(context) {
 
     const entry = {
         id,
-        name: finalName,
+        name: id.split('/').pop() || finalName,
         size: Number(file.size) || 0,
         type: file.type || 'application/octet-stream',
         at: Date.now(),
