@@ -306,7 +306,7 @@ pre.docs{white-space:pre-wrap;word-break:break-all;background:#0f0f14;border:1px
       '{ "enabled": false }  关闭',
       '分享页地址：https://taimg.y4cc.cc/g/<token>',
       '分享数据接口：GET /api/g/<token>?page=1&size=30（只读，无需登录）'
-    ].join('\n');
+    ].join('\\n');
     $('docs').textContent=docs;
   }
   $('segLogin').onclick=function(){ $('segLogin').className='on'; $('segReg').className=''; $('loginForm').style.display='block'; $('regForm').style.display='none'; };
