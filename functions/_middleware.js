@@ -54,252 +54,164 @@ const MEMBER_NAV = `<script>(function(){
 // 首页「用户模式」区块：登录后在 #app 之前插入一块用户主页（名字/统计/最近文件/快捷入口），
 // 未登录完全不渲染 → 首页保持原本的游客上传页。
 const USERHOME = `<style id="qlaHomeCss">
-#qlaHome{display:none;padding:16px 14px 2px;position:relative;z-index:20;isolation:isolate;font-family:Avenir,Helvetica,Arial,'PingFang SC','Microsoft YaHei',sans-serif}
-#qlaHome .qh-card{max-width:1000px;margin:0 auto;background:#ffffff;border:1px solid #e4e7ed;border-radius:15px;padding:0;overflow:hidden;box-shadow:0 6px 22px rgba(0,0,0,.06)}
-html.dark #qlaHome .qh-card{background:#18181b;border-color:#242428;box-shadow:0 6px 22px rgba(0,0,0,.4)}
-#qlaHome .qh-bar{height:3px;background:linear-gradient(90deg,#4a5d9b,#8e6cb8,#4a5d9b)}
-#qlaHome .qh-top{display:flex;align-items:center;gap:11px;flex-wrap:wrap;padding:14px 16px 10px}
-#qlaHome .qh-av{width:44px;height:44px;border-radius:50%;background:#4a5d9b;color:#fff;display:flex;align-items:center;justify-content:center;font-size:19px;font-weight:600;flex:0 0 auto;text-transform:uppercase}
-#qlaHome .qh-id{flex:1 1 140px;min-width:0}
-#qlaHome .qh-hi{font-size:16.5px;font-weight:600;color:#303133;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-html.dark #qlaHome .qh-hi{color:#fafafa}
-#qlaHome .qh-hi b{color:#4a5d9b}
-html.dark #qlaHome .qh-hi b{color:#a9b8e8}
-#qlaHome .qh-role{display:inline-flex;align-items:center;height:19px;padding:0 8px;margin-left:7px;border-radius:999px;background:rgba(74,93,155,.14);border:1px solid rgba(74,93,155,.4);color:#4a5d9b;font-size:11px;font-weight:600;vertical-align:2px;letter-spacing:.3px}
-html.dark #qlaHome .qh-role{background:rgba(74,93,155,.28);border-color:rgba(120,140,200,.55);color:#c3cfee}
-#qlaHome .qh-sub{margin-top:4px;font-size:12px;color:#909399;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-html.dark #qlaHome .qh-sub{color:#a1a1aa}
-#qlaHome .qh-btns{display:flex;gap:7px;flex:0 0 auto}
-#qlaHome .qh-btn{display:inline-flex;align-items:center;justify-content:center;height:32px;padding:0 14px;border-radius:8px;border:1px solid #dcdfe6;background:#fff;color:#606266;font-size:12.5px;font-family:inherit;text-decoration:none;cursor:pointer;white-space:nowrap}
-#qlaHome .qh-btn:hover{border-color:#4a5d9b;color:#4a5d9b}
-html.dark #qlaHome .qh-btn{background:#1f1f22;border-color:#3a3a3f;color:#d4d4d8}
-html.dark #qlaHome .qh-btn:hover{border-color:#4a5d9b;color:#a9b8e8}
-#qlaHome .qh-btn.main{background:#4a5d9b;border-color:#4a5d9b;color:#fff}
-#qlaHome .qh-btn.main:hover{background:#53649c;border-color:#53649c;color:#fff}
-#qlaHome .qh-stats{display:flex;gap:8px;flex-wrap:wrap;padding:0 16px 13px}
-#qlaHome .qh-chip{display:inline-flex;align-items:baseline;gap:5px;padding:6px 11px;border-radius:8px;background:#f5f6f8;border:1px solid #ebeef5;font-size:12px;color:#909399}
-html.dark #qlaHome .qh-chip{background:#1c1c22;border-color:#2a2a33;color:#a1a1aa}
-#qlaHome .qh-chip b{font-size:14px;font-weight:600;color:#303133}
-html.dark #qlaHome .qh-chip b{color:#fafafa}
-#qlaHome .qh-sec{border-top:1px solid #ebeef5;padding:12px 16px 14px}
-html.dark #qlaHome .qh-sec{border-top-color:#242428}
-#qlaHome .qh-secHead{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:9px}
-#qlaHome .qh-secTitle{font-size:13px;font-weight:600;color:#303133}
-html.dark #qlaHome .qh-secTitle{color:#d4d4d8}
-#qlaHome .qh-more{font-size:12px;color:#4a5d9b;text-decoration:none}
-#qlaHome .qh-more:hover{text-decoration:underline}
-html.dark #qlaHome .qh-more{color:#a9b8e8}
-#qlaHome .qh-row{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid #f2f3f5;flex-wrap:wrap}
-#qlaHome .qh-row:first-child{border-top:0}
-html.dark #qlaHome .qh-row{border-top-color:#232329}
-#qlaHome .qh-th{width:38px;height:38px;border-radius:9px;flex:0 0 auto;background:#f2f3f5;display:flex;align-items:center;justify-content:center;font-size:16px;overflow:hidden;color:#909399;text-decoration:none}
-html.dark #qlaHome .qh-th{background:#1c1c22;color:#a1a1aa}
+#qlaHome{display:none;position:relative;z-index:20;isolation:isolate;padding:8px 0 0;color:var(--el-text-color-primary);text-align:left;font-family:inherit}
+#qlaHome .qh-inner{max-width:900px;margin:0 auto;padding:0 16px}
+#qlaHome .qh-top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:0 0 8px}
+#qlaHome .qh-av{width:34px;height:34px;border-radius:50%;background:var(--el-color-primary);color:#fff;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:600;flex:0 0 auto;text-transform:uppercase}
+#qlaHome .qh-id{flex:1 1 130px;min-width:0}
+#qlaHome .qh-hi{font-size:14.5px;font-weight:600;line-height:1.35;color:var(--el-text-color-primary);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#qlaHome .qh-hi b{color:var(--el-color-primary)}
+#qlaHome .qh-role{display:inline-block;margin-left:6px;padding:0 6px;height:17px;line-height:16px;border-radius:999px;font-size:10.5px;font-weight:500;color:var(--el-color-primary);background:var(--el-color-primary-light-9);border:1px solid var(--el-color-primary-light-7);vertical-align:1px}
+#qlaHome .qh-sub{margin-top:2px;font-size:11.5px;color:var(--el-text-color-secondary);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#qlaHome .qh-btns{display:flex;gap:2px;align-items:center;flex:0 0 auto;margin-left:auto}
+#qlaHome .qh-lnk{border:0;background:transparent;padding:4px 8px;border-radius:6px;font:inherit;font-size:12.5px;color:var(--el-text-color-secondary);cursor:pointer;text-decoration:none;transition:.15s}
+#qlaHome .qh-lnk:hover{color:var(--el-color-primary);background:var(--el-fill-color-light)}
+#qlaHome .qh-lnk.main{color:var(--el-color-primary);font-weight:600}
+#qlaHome .qh-stats{display:flex;align-items:center;flex-wrap:wrap;font-size:12.5px;color:var(--el-text-color-secondary);padding:0 0 2px}
+#qlaHome .qh-stat{display:inline-flex;align-items:baseline;gap:3px}
+#qlaHome .qh-stat b{color:var(--el-text-color-primary);font-weight:600;font-size:13px}
+#qlaHome .qh-dot{display:inline-block;margin:0 9px;width:3px;height:3px;border-radius:50%;background:var(--el-text-color-placeholder);vertical-align:middle}
+#qlaHome .qh-sec{margin-top:8px;border-top:1px solid var(--el-border-color-extra-light);padding-top:9px}
+#qlaHome .qh-secHead{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:1px}
+#qlaHome .qh-secTitle{font-size:12.5px;font-weight:600;color:var(--el-text-color-regular)}
+#qlaHome .qh-more{font-size:12px;color:var(--el-text-color-secondary);text-decoration:none}
+#qlaHome .qh-more:hover{color:var(--el-color-primary)}
+#qlaHome .qh-row{display:flex;align-items:center;gap:10px;padding:7px 0}
+#qlaHome .qh-row+.qh-row{border-top:1px solid var(--el-border-color-extra-light)}
+#qlaHome .qh-th{width:32px;height:32px;flex:0 0 auto;border-radius:7px;overflow:hidden;display:flex;align-items:center;justify-content:center;background:var(--el-fill-color-light);color:var(--el-text-color-secondary);font-size:15px;text-decoration:none}
 #qlaHome .qh-th img{width:100%;height:100%;object-fit:cover;display:block}
-#qlaHome .qh-file{flex:1 1 150px;min-width:0}
-#qlaHome .qh-fname{font-size:13px;color:#303133;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-decoration:none;display:block}
-#qlaHome .qh-fname:hover{color:#4a5d9b}
-html.dark #qlaHome .qh-fname{color:#e4e4e7}
-html.dark #qlaHome .qh-fname:hover{color:#a9b8e8}
-#qlaHome .qh-fmeta{margin-top:3px;font-size:11.5px;color:#a8abb2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-html.dark #qlaHome .qh-fmeta{color:#71717a}
-#qlaHome .qh-acts{display:flex;gap:6px;flex:0 0 auto}
-#qlaHome .qh-mini{height:26px;padding:0 10px;border-radius:7px;border:1px solid #dcdfe6;background:#fff;color:#606266;font-size:11.5px;font-family:inherit;cursor:pointer}
-#qlaHome .qh-mini:hover{border-color:#4a5d9b;color:#4a5d9b}
-html.dark #qlaHome .qh-mini{background:#1f1f22;border-color:#3a3a3f;color:#d4d4d8}
-html.dark #qlaHome .qh-mini:hover{border-color:#4a5d9b;color:#a9b8e8}
-#qlaHome .qh-empty{padding:16px 0 4px;font-size:12.5px;color:#a8abb2;text-align:center}
-html.dark #qlaHome .qh-empty{color:#71717a}
-@media(max-width:560px){#qlaHome .qh-acts{flex:1 1 100%;justify-content:flex-end;margin-top:-2px}}
+#qlaHome .qh-file{flex:1 1 120px;min-width:0}
+#qlaHome .qh-fname{display:block;font-size:12.8px;color:var(--el-text-color-primary);text-decoration:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#qlaHome .qh-fname:hover{color:var(--el-color-primary)}
+#qlaHome .qh-fmeta{font-size:11px;color:var(--el-text-color-secondary);margin-top:1px}
+#qlaHome .qh-acts{display:flex;gap:1px;flex:0 0 auto}
+#qlaHome .qh-mini{border:0;background:transparent;padding:3px 7px;border-radius:5px;font:inherit;font-size:11.5px;color:var(--el-text-color-secondary);cursor:pointer;transition:.15s}
+#qlaHome .qh-mini:hover{color:var(--el-color-primary);background:var(--el-fill-color-light)}
+#qlaHome .qh-empty{padding:13px 0 6px;font-size:12px;color:var(--el-text-color-secondary);text-align:center}
+@media(max-width:520px){#qlaHome .qh-acts .qh-mini:first-child{display:none}}
 </style>
 <div id="qlaHome">
-  <div class="qh-card">
-    <div class="qh-bar"></div>
+  <div class="qh-inner">
     <div class="qh-top">
-      <div class="qh-av" id="qhAv">U</div>
+      <div class="qh-av" id="qhAv"></div>
       <div class="qh-id">
         <div class="qh-hi">你好，<b id="qhName">-</b><span class="qh-role">用户模式</span></div>
-        <div class="qh-sub" id="qhSub">正在读取你的信息…</div>
+        <div class="qh-sub" id="qhSub">已登录</div>
       </div>
       <div class="qh-btns">
-        <a class="qh-btn main" href="/user">我的后台</a>
-        <button class="qh-btn" id="qhQuit" type="button">退出</button>
+        <a class="qh-lnk main" href="/user">我的后台</a>
+        <button class="qh-lnk" type="button" id="qhQuit">退出</button>
       </div>
     </div>
     <div class="qh-stats" id="qhStats"></div>
     <div class="qh-sec">
-      <div class="qh-secHead">
-        <span class="qh-secTitle">我的上传记录</span>
-        <a class="qh-more" href="/user">全部文件 ›</a>
-      </div>
+      <div class="qh-secHead"><span class="qh-secTitle">最近上传</span><a class="qh-more" href="/user">全部文件 &rsaquo;</a></div>
       <div id="qhList"></div>
-      <div class="qh-empty" id="qhEmpty" style="display:none">还没有上传过文件。下面就是上传区，传完这里会立刻出现。</div>
+      <div class="qh-empty" id="qhEmpty">还没有上传过文件，上面拖一张进来试试</div>
     </div>
   </div>
 </div>
 <script>(function(){
-  try { if ('scrollRestoration' in history) history.scrollRestoration = 'manual'; } catch (e) {}
   var box = document.getElementById('qlaHome');
+  if (!box) return;
   function $(id){ return document.getElementById(id); }
-  function fmtSize(n){
-    n = Number(n) || 0;
-    if (n < 1024) return n + ' B';
-    var u = ['KB','MB','GB','TB'], i = -1;
-    do { n = n / 1024; i++; } while (n >= 1024 && i < u.length - 1);
-    return n.toFixed(1) + ' ' + u[i];
+  function fmtSize(n){ if(!n) return '0 B'; var u=['B','KB','MB','GB'],i=0;
+    while(n>=1024&&i<u.length-1){ n/=1024; i++; } return (i===0?n:n.toFixed(1))+' '+u[i]; }
+  function fmtTime(ms){ if(!ms) return ''; var d=new Date(ms);
+    function p(x){ return x<10?'0'+x:''+x; }
+    return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())+' '+p(d.getHours())+':'+p(d.getMinutes()); }
+  function isImage(f){ return /\\.(png|jpe?g|gif|webp|bmp|avif|svg)$/i.test(f.name||'') || /^image\\//.test(f.type||''); }
+  function copyText(t){
+    if(navigator.clipboard && window.isSecureContext){ navigator.clipboard.writeText(t).catch(function(){ fallback(t); }); return; }
+    fallback(t);
   }
-  function fmtTime(ms){
-    var t = Number(ms) || 0;
-    if (!t) return '';
-    var d = new Date(t);
-    function pad(x){ return x < 10 ? '0' + x : '' + x; }
-    return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()) + ' ' + pad(d.getHours()) + ':' + pad(d.getMinutes());
-  }
-  function mount(){
-    var app = document.getElementById('app');
-    if (!app || !app.parentNode) return;
-    if (app.previousElementSibling !== box) app.parentNode.insertBefore(box, app);
-  }
-  function isImage(f){
-    var t = String(f.type || '');
-    if (t.indexOf('image') === 0) return true;
-    return /\.(png|jpe?g|gif|webp|bmp|svg|avif)$/i.test(String(f.name || ''));
-  }
-  function copyText(text){
-    if (navigator.clipboard && window.isSecureContext) {
-      navigator.clipboard.writeText(text).catch(function(){});
-      return;
-    }
-    var ta = document.createElement('textarea');
-    ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
-    document.body.appendChild(ta); ta.select();
-    try { document.execCommand('copy'); } catch (e) {}
-    document.body.removeChild(ta);
-  }
+  function fallback(t){ var ta=document.createElement('textarea'); ta.value=t;
+    ta.style.position='fixed'; ta.style.opacity='0'; document.body.appendChild(ta); ta.select();
+    try{ document.execCommand('copy'); }catch(e){} document.body.removeChild(ta); }
+  function stat(v,l){ return '<span class="qh-stat"><b>'+v+'</b>'+l+'</span>'; }
   function render(d){
-    var u = d.user, st = d.stats || {};
-    $('qhAv').textContent = (u.displayName || u.username || 'U').slice(0, 1);
-    $('qhName').textContent = u.displayName || u.username;
-    var parts = ['已登录'];
-    if (st.lastUploadAt) parts.push('最近上传 ' + fmtTime(st.lastUploadAt));
-    $('qhSub').textContent = parts.join(' · ');
-
-    var chips = [
-      ['文件', (st.fileCount || 0) + ' 个'],
-      ['占用', fmtSize(st.totalSize)],
-      ['固定链接', (st.aliasCount || 0) + ' 条'],
-      ['分享', st.shareEnabled ? '已开启' : '未开启']
-    ];
-    var hs = '';
-    for (var c = 0; c < chips.length; c++) {
-      hs += '<span class="qh-chip"><b>' + chips[c][1] + '</b>' + chips[c][0] + '</span>';
-    }
-    $('qhStats').innerHTML = hs;
-
-    var list = (d.recent || []).slice(0, (window.innerWidth < 560 ? 4 : 6));
-    var wrap = $('qhList');
-    wrap.innerHTML = '';
+    var u=d.user||{}, st=d.stats||{};
+    $('qhName').textContent = u.displayName || u.username || '用户';
+    $('qhAv').textContent = String(u.displayName || u.username || 'U').charAt(0);
+    var sub=[];
+    sub.push(st.lastUploadAt ? ('最近上传 '+fmtTime(st.lastUploadAt)) : '还没有上传记录');
+    if (u.shareEnabled) sub.push('分享已开启');
+    $('qhSub').textContent = sub.join(' · ');
+    $('qhStats').innerHTML = [ stat(st.fileCount||0,' 个文件'), stat(fmtSize(st.totalSize||0),' 占用'), stat(st.aliasCount||0,' 条固定链接') ].join('<span class="qh-dot"></span>');
+    renderList(d.recent||[]);
+  }
+  function renderList(list){
+    var wrap=$('qhList'); wrap.innerHTML='';
     $('qhEmpty').style.display = list.length ? 'none' : 'block';
-    for (var i = 0; i < list.length; i++) {
+    for (var i=0;i<list.length;i++){
       (function(f){
-        var row = document.createElement('div');
-        row.className = 'qh-row';
-
-        var th = document.createElement('a');
-        th.className = 'qh-th';
-        th.href = f.url; th.target = '_blank'; th.rel = 'noopener';
-        if (isImage(f)) {
-          var img = document.createElement('img');
-          img.src = f.url; img.loading = 'lazy'; img.alt = f.name;
-          th.appendChild(img);
-        } else {
-          th.textContent = '\uD83D\uDCC4';
-        }
-
-        var info = document.createElement('div');
-        info.className = 'qh-file';
-        var nm = document.createElement('a');
-        nm.className = 'qh-fname'; nm.href = f.url; nm.target = '_blank';
-        nm.rel = 'noopener'; nm.textContent = f.name || f.id; nm.title = f.name || '';
-        var meta = document.createElement('div');
-        meta.className = 'qh-fmeta';
-        var metaParts = [];
-        if (f.size) metaParts.push(fmtSize(f.size));
-        if (f.at) metaParts.push(fmtTime(f.at));
-        meta.textContent = metaParts.join(' · ');
+        var row=document.createElement('div'); row.className='qh-row';
+        var th=document.createElement('a'); th.className='qh-th'; th.href=f.url; th.target='_blank'; th.rel='noopener';
+        if (isImage(f)){ var im=document.createElement('img'); im.src=f.url; im.loading='lazy'; im.alt=f.name||''; th.appendChild(im); }
+        else { th.textContent='\uD83D\uDCC4'; }
+        var info=document.createElement('div'); info.className='qh-file';
+        var nm=document.createElement('a'); nm.className='qh-fname'; nm.href=f.url; nm.target='_blank';
+        nm.rel='noopener'; nm.textContent=f.name||f.id; nm.title=f.name||'';
+        var meta=document.createElement('div'); meta.className='qh-fmeta';
+        var mp=[]; if(f.size) mp.push(fmtSize(f.size)); if(f.at) mp.push(fmtTime(f.at));
+        meta.textContent=mp.join(' · ');
         info.appendChild(nm); info.appendChild(meta);
-
-        var acts = document.createElement('div');
-        acts.className = 'qh-acts';
-        var bOpen = document.createElement('button');
-        bOpen.className = 'qh-mini'; bOpen.type = 'button'; bOpen.textContent = '打开';
-        bOpen.addEventListener('click', function(){ window.open(f.url, '_blank', 'noopener'); });
-        var bCopy = document.createElement('button');
-        bCopy.className = 'qh-mini'; bCopy.type = 'button'; bCopy.textContent = '复制链接';
-        bCopy.addEventListener('click', function(){
-          copyText(location.origin + f.url);
-          bCopy.textContent = '已复制';
-          setTimeout(function(){ bCopy.textContent = '复制链接'; }, 1500);
+        var acts=document.createElement('div'); acts.className='qh-acts';
+        var b1=document.createElement('button'); b1.type='button'; b1.className='qh-mini'; b1.textContent='打开';
+        b1.addEventListener('click', function(){ window.open(f.url,'_blank','noopener'); });
+        var b2=document.createElement('button'); b2.type='button'; b2.className='qh-mini'; b2.textContent='复制';
+        b2.addEventListener('click', function(){
+          copyText(location.origin+f.url); b2.textContent='已复制';
+          setTimeout(function(){ b2.textContent='复制'; }, 1500);
         });
-        acts.appendChild(bOpen); acts.appendChild(bCopy);
-
+        acts.appendChild(b1); acts.appendChild(b2);
         row.appendChild(th); row.appendChild(info); row.appendChild(acts);
         wrap.appendChild(row);
       })(list[i]);
     }
   }
-  function drop(){
-    if (box && box.parentNode) box.parentNode.removeChild(box);
+  var busy=false;
+  function keepOnTop(){
+    var r=box.getBoundingClientRect();
+    if (r.top < -2) window.scrollTo(0, 0);
   }
   function load(){
-    fetch('/api/u/home?cb=' + Date.now(), { credentials: 'include', cache: 'no-store' })
-      .then(function(r){ if (!r.ok) throw r; return r.json(); })
+    if (busy) return; busy=true;
+    fetch('/api/u/home?cb='+Date.now(), { credentials:'include', cache:'no-store' })
+      .then(function(r){ if(!r.ok) throw new Error('guest'); return r.json(); })
       .then(function(d){
-        if (!d || !d.ok || !d.user) { drop(); return; }
-        render(d);
-        box.style.display = 'block';
-        mount();
+        render(d); box.style.display='block'; busy=false;
         keepOnTop();
+        var n=0, t=setInterval(function(){ keepOnTop(); if(++n>8) clearInterval(t); }, 250);
       })
-      .catch(function(){ drop(); });
-  }
-  // 卡片渲染后，若被顶出视口（浏览器恢复滚动、Vue 撑高布局等），拉回顶部
-  function keepOnTop(){
-    var tries = 0;
-    function step(){
-      tries++;
-      try {
-        var now = document.getElementById('qlaHome');
-        if (!now || !now.parentNode) return;
-        var top = now.getBoundingClientRect().top;
-        if (top < -4 && tries <= 8) window.scrollTo(0, 0);
-      } catch (e) {}
-      if (tries < 8) setTimeout(step, tries < 4 ? 120 : 400);
-    }
-    step();
-  }
-  if ($('qhQuit')) $('qhQuit').addEventListener('click', function(){
-    fetch('/api/u/logout', { method: 'POST', credentials: 'include' })
-      .catch(function(){})
-      .then(function(){
-        try { localStorage.removeItem('memberToken'); } catch (e) {}
-        location.reload();
+      .catch(function(){
+        busy=false; box.style.display='none';
+        if (box.parentNode) box.parentNode.removeChild(box);
       });
+  }
+  var q=$('qhQuit');
+  if (q) q.addEventListener('click', function(){
+    fetch('/api/u/logout', { method:'POST', credentials:'include' }).catch(function(){}).then(function(){
+      try { localStorage.removeItem('memberToken'); } catch(e){}
+      location.reload();
+    });
   });
-  var OX = window.XMLHttpRequest;
-  if (OX && OX.prototype && !window.__qlaXhrHooked) {
+  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+  function afterUpload(){ setTimeout(load, 1200); }
+  if (window.XMLHttpRequest && !window.__qlaXhrHooked){
     window.__qlaXhrHooked = 1;
-    var open0 = OX.prototype.open, send0 = OX.prototype.send;
-    OX.prototype.open = function(m, u){
-      try { this.__qlaUp = String(m || '').toUpperCase() === 'POST' && String(u || '').indexOf('/upload') >= 0; } catch (e) {}
-      return open0.apply(this, arguments);
+    var oo = XMLHttpRequest.prototype.open, os = XMLHttpRequest.prototype.send;
+    XMLHttpRequest.prototype.open = function(m,u){
+      this.__qlaUrl = String(u||''); this.__qlaMethod = String(m||'GET').toUpperCase();
+      return oo.apply(this, arguments);
     };
-    OX.prototype.send = function(){
-      var self = this;
-      try { if (self.__qlaUp) self.addEventListener('load', function(){ setTimeout(load, 1200); }); } catch (e) {}
-      return send0.apply(this, arguments);
+    XMLHttpRequest.prototype.send = function(){
+      var x = this;
+      if (x.__qlaMethod === 'POST' && x.__qlaUrl.indexOf('/upload') >= 0) x.addEventListener('load', afterUpload);
+      return os.apply(this, arguments);
     };
   }
-  if (window.fetch && !window.__qlaFetchHooked) {
+  if (window.fetch && !window.__qlaFetchHooked){
     window.__qlaFetchHooked = 1;
     var of = window.fetch;
     window.fetch = function(input, init){
@@ -307,14 +219,15 @@ html.dark #qlaHome .qh-empty{color:#71717a}
       try {
         var url = typeof input === 'string' ? input : (input && input.url) || '';
         var method = String((init && init.method) || (input && input.method) || 'GET').toUpperCase();
-        if (method === 'POST' && url.indexOf('/upload') >= 0) pr.then(function(){ setTimeout(load, 1200); }).catch(function(){});
+        if (method === 'POST' && url.indexOf('/upload') >= 0) pr.then(afterUpload).catch(function(){});
       } catch (e) {}
       return pr;
     };
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', load);
   else load();
-})();</` + `script>`;
+})();
+</` + `script>`;
 
 function injectUserHome(html) {
     if (html.includes('id="qlaHome"')) return html;
