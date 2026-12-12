@@ -1,4 +1,4 @@
-import { json, fail, readJson, getMember, setShareToken, shareTokenFor, SHARE_IMPL } from '../../utils/userSystem.js';
+import { json, fail, readJson, getMember, setShareToken, shareTokenFor } from '../../utils/userSystem.js';
 
 export async function onRequestGet(context) {
     const { request, env } = context;
@@ -13,8 +13,6 @@ export async function onRequestGet(context) {
         enabled: !!token,
         token,
         url: token ? `${origin}/g/${token}` : '',
-        dbg: 'v5',
-        impl: SHARE_IMPL,
     });
 }
 
@@ -35,7 +33,5 @@ export async function onRequestPost(context) {
         enabled: enabled && !!token,
         token: token || '',
         url: token ? `${origin}/g/${token}` : '',
-        dbg: 'v5',
-        impl: SHARE_IMPL,
     });
 }
