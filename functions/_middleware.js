@@ -7,40 +7,47 @@ const MEMBER_ENTRY = `<div id="memberEntry" style="position:fixed;right:14px;bot
 const ADMIN_ROUTES = ['/dashboard', '/systemConfig', '/customerConfig', '/whiteliston', '/blockimg'];
 
 const ADMIN_NAV = `<script>(function(){
+    function countFix(n){
+        var el = document.getElementById('qlaMenuCountFix');
+        var css = '.page-switcher{--page-menu-count:' + n + ' !important}';
+        if (!el) {
+            el = document.createElement('style');
+            el.id = 'qlaMenuCountFix';
+            (document.head || document.documentElement).appendChild(el);
+        }
+        if (el.textContent !== css) el.textContent = css;
+    }
     function install(){
         var sheet = document.querySelector('.page-switcher-sheet');
         if (!sheet) return false;
-        if (sheet.querySelector('[data-qla="users"]')) return true;
-        var host = sheet.querySelector('.page-option-list') || sheet;
-        var src = host.querySelector('.page-option');
-        if (!src) return false;
-        var btn = src.cloneNode(true);
-        btn.setAttribute('data-qla', 'users');
-        btn.classList.remove('is-current');
-        btn.removeAttribute('aria-current');
-        var title = btn.querySelector('.page-switcher-title');
-        if (title) title.textContent = '注册用户';
-        var arrow = btn.querySelector('.page-switcher-arrow');
-        if (arrow && arrow.parentNode) arrow.parentNode.removeChild(arrow);
-        btn.addEventListener('click', function (ev) {
-            ev.preventDefault();
-            ev.stopPropagation();
-            window.location.href = '/admin/users';
-        }, true);
-        host.appendChild(btn);
-        var sw = sheet.closest('.page-switcher');
-        if (sw) sw.style.setProperty('--page-menu-count', String(host.querySelectorAll('.page-option').length));
+        var list = sheet.querySelector('.page-option-list');
+        var host = list || sheet;
+        if (!sheet.querySelector('[data-qla="users"]')) {
+            var src = host.querySelector('.page-option');
+            if (!src) return false;
+            var btn = src.cloneNode(true);
+            btn.setAttribute('data-qla', 'users');
+            btn.classList.remove('is-current');
+            btn.removeAttribute('aria-current');
+            var title = btn.querySelector('.page-switcher-title');
+            if (title) title.textContent = '注册用户';
+            var arrow = btn.querySelector('.page-switcher-arrow');
+            if (arrow && arrow.parentNode) arrow.parentNode.removeChild(arrow);
+            btn.addEventListener('click', function (ev) {
+                ev.preventDefault();
+                ev.stopPropagation();
+                window.location.href = '/admin/users';
+            }, true);
+            host.appendChild(btn);
+        }
+        var target = sheet.querySelector('.page-option-list') || host;
+        countFix(target.querySelectorAll('.page-option').length);
         return true;
     }
     install();
     var mo = new MutationObserver(function () { install(); });
     mo.observe(document.documentElement, { childList: true, subtree: true });
-    setTimeout(function () {
-        mo.disconnect();
-        install();
-        var sw = document.querySelector('.page-switcher');
-        if (sw) sw.style.setProperty('--page-menu-count', String(document.querySelectorAll('.page-option').length));
-    }, 4000);
+    setInterval(install, 1000);
 })();</` + `script>`;
 
 function injectAdminEntry(html) {
