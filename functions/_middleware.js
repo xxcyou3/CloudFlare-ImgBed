@@ -51,41 +51,65 @@ const MEMBER_NAV = `<script>(function(){
 })();</` + `script>`;
 
 // 把「注册用户」挂进后台顶部的页面切换器（和文件管理/用户管理/系统设置同一排），不再用外置悬浮按钮
-// 首页顶部的「用户主页」信息条：已登录显示用户名/文件数/占用 + 快捷入口，游客不显示。
-// CSS 用 html.dark 区分亮暗，和站点自身主题开关同步。
-const USERBAR = `<style id="qlaUserBarCss">
-#qlaUserBar{position:fixed;top:0;left:0;right:0;z-index:1800;display:none;background:rgba(255,255,255,.94);border-bottom:1px solid rgba(0,0,0,.07);color:#303133;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
-html.dark #qlaUserBar{background:rgba(24,24,27,.94);border-bottom-color:#2a2a2e;color:#fafafa}
-#qlaUserBar .in{max-width:1100px;margin:0 auto;display:flex;align-items:center;gap:9px;padding:7px 13px;font-size:13px;line-height:1.2;font-family:Avenir,Helvetica,Arial,'PingFang SC','Microsoft YaHei',sans-serif;flex-wrap:nowrap;overflow:hidden}
-#qlaUserBar .av{width:26px;height:26px;border-radius:50%;background:#4a5d9b;color:#fff;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600;flex:0 0 auto;text-transform:uppercase}
-#qlaUserBar .hi{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
-#qlaUserBar .hi b{font-weight:600}
-#qlaUserBar .meta{color:#909399;font-size:11.5px;white-space:nowrap;flex:0 0 auto}
-html.dark #qlaUserBar .meta{color:#a1a1aa}
-#qlaUserBar .sp{flex:1 1 auto;min-width:4px}
-#qlaUserBar .lnk,#qlaUserBar .quit{flex:0 0 auto;display:inline-flex;align-items:center;height:28px;padding:0 11px;border-radius:999px;font-size:12.5px;text-decoration:none;cursor:pointer;border:1px solid transparent;background:transparent;font-family:inherit}
-#qlaUserBar .lnk{color:#4a5d9b;border-color:rgba(74,93,155,.45);background:rgba(74,93,155,.08)}
-#qlaUserBar .lnk:hover{background:rgba(74,93,155,.18)}
-html.dark #qlaUserBar .lnk{color:#a9b8e8;border-color:rgba(74,93,155,.6);background:rgba(74,93,155,.16)}
-#qlaUserBar .lnk.main{background:#4a5d9b;color:#fff;border-color:#4a5d9b}
-#qlaUserBar .quit{color:#909399;background:transparent;border-color:rgba(0,0,0,.1)}
-#qlaUserBar .quit:hover{color:#e5484d;border-color:rgba(229,72,77,.5)}
-html.dark #qlaUserBar .quit{color:#a1a1aa;border-color:#3a3a3f}
-@media (max-width:560px){#qlaUserBar .meta{display:none}#qlaUserBar .lnk.share{display:none}}
+// 首页「用户模式」区块：登录后在 #app 之前插入一块用户主页（名字/统计/最近文件/快捷入口），
+// 未登录完全不渲染 → 首页保持原本的游客上传页。
+const USERHOME = `<style id="qlaHomeCss">
+#qlaHome{display:none;padding:16px 14px 4px;font-family:Avenir,Helvetica,Arial,'PingFang SC','Microsoft YaHei',sans-serif}
+#qlaHome .qh-card{max-width:1000px;margin:0 auto;background:#ffffff;border:1px solid #e4e7ed;border-radius:15px;padding:15px 16px;box-shadow:0 6px 22px rgba(0,0,0,.06)}
+html.dark #qlaHome .qh-card{background:#18181b;border-color:#242428;box-shadow:0 6px 22px rgba(0,0,0,.4)}
+#qlaHome .qh-head{display:flex;align-items:center;gap:11px;flex-wrap:wrap}
+#qlaHome .qh-av{width:44px;height:44px;border-radius:50%;background:#4a5d9b;color:#fff;display:flex;align-items:center;justify-content:center;font-size:19px;font-weight:600;flex:0 0 auto;text-transform:uppercase}
+#qlaHome .qh-id{flex:1 1 150px;min-width:0}
+#qlaHome .qh-hi{font-size:17px;font-weight:600;color:#303133;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html.dark #qlaHome .qh-hi{color:#fafafa}
+#qlaHome .qh-hi b{color:#4a5d9b}
+html.dark #qlaHome .qh-hi b{color:#a9b8e8}
+#qlaHome .qh-sub{margin-top:3px;font-size:12px;color:#909399;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html.dark #qlaHome .qh-sub{color:#a1a1aa}
+#qlaHome .qh-btns{display:flex;gap:7px;flex:0 0 auto}
+#qlaHome .qh-btn{display:inline-flex;align-items:center;justify-content:center;height:32px;padding:0 14px;border-radius:8px;border:1px solid #dcdfe6;background:#fff;color:#606266;font-size:12.5px;font-family:inherit;text-decoration:none;cursor:pointer;white-space:nowrap}
+#qlaHome .qh-btn:hover{border-color:#4a5d9b;color:#4a5d9b}
+html.dark #qlaHome .qh-btn{background:#1f1f22;border-color:#3a3a3f;color:#d4d4d8}
+html.dark #qlaHome .qh-btn:hover{border-color:#4a5d9b;color:#a9b8e8}
+#qlaHome .qh-btn.main{background:#4a5d9b;border-color:#4a5d9b;color:#fff}
+#qlaHome .qh-btn.main:hover{background:#53649c;border-color:#53649c;color:#fff}
+#qlaHome .qh-sec{margin-top:14px;padding-top:12px;border-top:1px solid #ebeef5}
+html.dark #qlaHome .qh-sec{border-top-color:#26262b}
+#qlaHome .qh-sec-t{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12.5px;color:#909399;margin-bottom:9px}
+html.dark #qlaHome .qh-sec-t{color:#a1a1aa}
+#qlaHome .qh-sec-t a{color:#4a5d9b;text-decoration:none;font-size:12px}
+html.dark #qlaHome .qh-sec-t a{color:#a9b8e8}
+#qlaHome .qh-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(80px,1fr));gap:8px}
+#qlaHome .qh-cell{position:relative;display:block;aspect-ratio:1/1;border-radius:10px;overflow:hidden;background:#f5f7fa;border:1px solid #ebeef5;text-decoration:none}
+html.dark #qlaHome .qh-cell{background:#111113;border-color:#26262b}
+#qlaHome .qh-cell img{width:100%;height:100%;object-fit:cover;display:block}
+#qlaHome .qh-ico{width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:26px;color:#a9b8e8;background:linear-gradient(135deg,#eef1f8,#e3e8f5)}
+html.dark #qlaHome .qh-ico{background:linear-gradient(135deg,#1c1c22,#262a34)}
+#qlaHome .qh-empty{font-size:12.5px;color:#909399;padding:6px 0}
+html.dark #qlaHome .qh-empty{color:#71717a}
+@media (max-width:520px){#qlaHome .qh-btns{flex:1 1 100%;justify-content:flex-end;margin-top:2px}}
 </style>
-<div id="qlaUserBar"><div class="in">
-  <span class="av" id="qlaAv">U</span>
-  <span class="hi">你好，<b id="qlaName">用户</b></span>
-  <span class="meta" id="qlaMeta"></span>
-  <span class="sp"></span>
-  <a class="lnk main" href="/user">我的后台</a>
-  <a class="lnk share" href="/user/share">分享</a>
-  <button class="quit" id="qlaQuit" type="button">退出</button>
+<div id="qlaHome"><div class="qh-card">
+  <div class="qh-head">
+    <div class="qh-av" id="qhAv">U</div>
+    <div class="qh-id">
+      <div class="qh-hi">你好，<b id="qhName">用户</b></div>
+      <div class="qh-sub" id="qhSub"></div>
+    </div>
+    <div class="qh-btns">
+      <a class="qh-btn main" href="/user">我的后台</a>
+      <button class="qh-btn" id="qhQuit" type="button">退出</button>
+    </div>
+  </div>
+  <div class="qh-sec">
+    <div class="qh-sec-t"><span>我的最近上传</span><a href="/user">全部文件 ›</a></div>
+    <div class="qh-grid" id="qhGrid"></div>
+    <div class="qh-empty" id="qhEmpty" style="display:none">还没有上传过文件，下面就是上传区。</div>
+  </div>
 </div></div>
 <script>(function(){
-  var bar = document.getElementById('qlaUserBar');
-  var state = null;
-  function esc(t){ return String(t == null ? '' : t); }
+  var box = document.getElementById('qlaHome');
+  function $(id){ return document.getElementById(id); }
   function fmtSize(n){
     n = Number(n) || 0;
     if (n < 1024) return n + ' B';
@@ -93,72 +117,108 @@ html.dark #qlaUserBar .quit{color:#a1a1aa;border-color:#3a3a3f}
     do { n = n / 1024; i++; } while (n >= 1024 && i < u.length - 1);
     return n.toFixed(1) + ' ' + u[i];
   }
-  function apply(){
-    if (!state) { bar.style.display = 'none'; document.documentElement.style.setProperty('--qla-bar-h','0px'); return; }
-    var u = state.user, st = state.stats;
-    document.getElementById('qlaAv').textContent = (u.displayName || u.username || 'U').slice(0, 1);
-    document.getElementById('qlaName').textContent = u.displayName || u.username;
-    document.getElementById('qlaMeta').textContent = st.fileCount + ' 个文件 · ' + fmtSize(st.totalSize);
-    bar.style.display = 'block';
-    var h = bar.offsetHeight || 40;
-    document.documentElement.style.setProperty('--qla-bar-h', h + 'px');
-    document.body.style.paddingTop = h + 'px';
+  function mount(){
+    var app = document.getElementById('app');
+    if (!app || !app.parentNode) return;
+    if (app.previousElementSibling !== box) app.parentNode.insertBefore(box, app);
+  }
+  function isImage(f){
+    var t = String(f.type || '');
+    if (t.indexOf('image') === 0) return true;
+    return /\.(png|jpe?g|gif|webp|bmp|svg|avif)$/i.test(String(f.name || ''));
+  }
+  function render(d){
+    var u = d.user, st = d.stats;
+    $('qhAv').textContent = (u.displayName || u.username || 'U').slice(0, 1);
+    $('qhName').textContent = u.displayName || u.username;
+    var parts = [st.fileCount + ' 个文件', fmtSize(st.totalSize)];
+    if (st.aliasCount) parts.push(st.aliasCount + ' 条固定链接');
+    if (st.shareEnabled) parts.push('分享已开启');
+    $('qhSub').textContent = parts.join(' · ');
+
+    var grid = $('qhGrid');
+    grid.innerHTML = '';
+    var list = (d.recent || []).slice(0, 12);
+    $('qhEmpty').style.display = list.length ? 'none' : 'block';
+    for (var i = 0; i < list.length; i++) {
+      var f = list[i];
+      var a = document.createElement('a');
+      a.className = 'qh-cell';
+      a.href = f.url;
+      a.target = '_blank';
+      a.rel = 'noopener';
+      a.title = f.name;
+      if (isImage(f)) {
+        var img = document.createElement('img');
+        img.src = f.url;
+        img.loading = 'lazy';
+        img.alt = f.name;
+        a.appendChild(img);
+      } else {
+        var ic = document.createElement('span');
+        ic.className = 'qh-ico';
+        ic.textContent = '📄';
+        a.appendChild(ic);
+      }
+      grid.appendChild(a);
+    }
+    box.style.display = 'block';
+    mount();
+  }
+  function hide(){
+    box.style.display = 'none';
+    if (box.parentNode) box.parentNode.removeChild(box);
   }
   function load(){
     return fetch('/api/u/home?cb=' + Date.now(), { credentials: 'include', cache: 'no-store' })
-      .then(function (r) { if (!r.ok) throw new Error('guest'); return r.json(); })
-      .then(function (d) { state = d; apply(); })
-      .catch(function () { state = null; apply(); });
+      .then(function(r){ if (!r.ok) throw new Error('guest'); return r.json(); })
+      .then(function(d){ if (d && d.ok) render(d); else hide(); })
+      .catch(function(){ hide(); });
   }
-  document.getElementById('qlaQuit').addEventListener('click', function () {
+  $('qhQuit').addEventListener('click', function(){
     fetch('/api/u/logout', { method: 'POST', credentials: 'include' })
-      .catch(function () {})
-      .then(function () {
+      .catch(function(){})
+      .then(function(){
         try { localStorage.removeItem('memberToken'); } catch (e) {}
         location.reload();
       });
   });
-  // 首页上传完成后刷新统计（上游前端走 XHR）
+  // 首页上传完成后刷新（上游前端走 XHR；fetch 也兜一下）
   var OX = window.XMLHttpRequest;
-  if (OX && OX.prototype && OX.prototype.open && !window.__qlaXhrHooked) {
+  if (OX && OX.prototype && !window.__qlaXhrHooked) {
     window.__qlaXhrHooked = 1;
-    var open0 = OX.prototype.open;
-    OX.prototype.open = function (m, u) {
-      this.__qlaUpload = String(m || '').toUpperCase() === 'POST' && String(u || '').indexOf('/upload') >= 0;
+    var open0 = OX.prototype.open, send0 = OX.prototype.send;
+    OX.prototype.open = function(m, u){
+      try { this.__qlaUp = String(m || '').toUpperCase() === 'POST' && String(u || '').indexOf('/upload') >= 0; } catch (e) {}
       return open0.apply(this, arguments);
     };
-    var send0 = OX.prototype.send;
-    OX.prototype.send = function () {
+    OX.prototype.send = function(){
       var self = this;
-      if (self.__qlaUpload) {
-        self.addEventListener('load', function () { setTimeout(load, 900); });
-      }
+      try { if (self.__qlaUp) self.addEventListener('load', function(){ setTimeout(load, 1200); }); } catch (e) {}
       return send0.apply(this, arguments);
     };
   }
   if (window.fetch && !window.__qlaFetchHooked) {
     window.__qlaFetchHooked = 1;
     var of = window.fetch;
-    window.fetch = function (input, init) {
-      var p = of.apply(this, arguments);
+    window.fetch = function(input, init){
+      var pr = of.apply(this, arguments);
       try {
         var url = typeof input === 'string' ? input : (input && input.url) || '';
         var method = String((init && init.method) || (input && input.method) || 'GET').toUpperCase();
-        if (method === 'POST' && url.indexOf('/upload') >= 0) {
-          p.then(function () { setTimeout(load, 900); }).catch(function () {});
-        }
+        if (method === 'POST' && url.indexOf('/upload') >= 0) pr.then(function(){ setTimeout(load, 1200); }).catch(function(){});
       } catch (e) {}
-      return p;
+      return pr;
     };
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', load);
   else load();
 })();</` + `script>`;
 
-function injectUserBar(html) {
-    if (html.includes('id="qlaUserBar"')) return html;
+function injectUserHome(html) {
+    if (html.includes('id="qlaHome"')) return html;
     const idx = html.lastIndexOf('</body>');
-    return idx === -1 ? html + USERBAR : html.slice(0, idx) + USERBAR + html.slice(idx);
+    return idx === -1 ? html + USERHOME : html.slice(0, idx) + USERHOME + html.slice(idx);
 }
 
 // 登录用户在首页上传的文件，自动记到他自己名下（游客上传不变）
@@ -319,7 +379,7 @@ export async function onRequest(context) {
         headers.delete('content-encoding');
         headers.delete('etag');
         headers.delete('last-modified');
-        response = new Response(injectMemberEntry(injectUserBar(html)), {
+        response = new Response(injectMemberEntry(injectUserHome(html)), {
             status: response.status,
             statusText: response.statusText,
             headers
