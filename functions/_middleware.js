@@ -1,7 +1,7 @@
 import { withProjectHeaders } from './utils/projectHeaders.js';
 
 // 首页右下角的「用户中心 · 登录」快捷入口（新增文件，不改上游前端）
-const MEMBER_ENTRY = `<div id="memberEntry" style="position:fixed;right:14px;bottom:18px;z-index:2147483000"><a href="/user" aria-label="用户中心" style="display:inline-flex;align-items:center;gap:7px;padding:10px 15px;border-radius:999px;background:linear-gradient(135deg,rgba(24,22,28,.95),rgba(41,34,26,.95));border:1px solid rgba(216,180,106,.6);color:#f0d79a;font:600 13px/1.1 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'PingFang SC','Microsoft YaHei',sans-serif;text-decoration:none;box-shadow:0 8px 24px rgba(0,0,0,.38);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)"><span style="font-size:15px;line-height:1">&#128100;</span><span>用户中心 · 登录</span></a></div>`;
+const MEMBER_ENTRY = `<div id="memberEntry" style="position:fixed;right:14px;bottom:18px;z-index:2147483000"><a href="/user" aria-label="用户中心" style="display:inline-flex;align-items:center;gap:7px;padding:10px 15px;border-radius:12px;background:#4a5d9b;border:1px solid rgba(255,255,255,.08);color:#fff;font:600 13px/1.1 Avenir,Helvetica,Arial,'PingFang SC','Microsoft YaHei',sans-serif;text-decoration:none;box-shadow:0 8px 24px rgba(0,0,0,.35)"><span style="font-size:14px;line-height:1">&#128100;</span><span>用户中心 · 登录</span></a></div>`;
 
 function injectMemberEntry(html) {
     if (html.includes('id="memberEntry"')) return html;
