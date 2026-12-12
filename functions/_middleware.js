@@ -54,7 +54,7 @@ const MEMBER_NAV = `<script>(function(){
 // 首页「用户模式」区块：登录后在 #app 之前插入一块用户主页（名字/统计/最近文件/快捷入口），
 // 未登录完全不渲染 → 首页保持原本的游客上传页。
 const USERHOME = `<style id="qlaHomeCss">
-#qlaHome{display:none;padding:16px 14px 2px;font-family:Avenir,Helvetica,Arial,'PingFang SC','Microsoft YaHei',sans-serif}
+#qlaHome{display:none;padding:16px 14px 2px;position:relative;z-index:20;isolation:isolate;font-family:Avenir,Helvetica,Arial,'PingFang SC','Microsoft YaHei',sans-serif}
 #qlaHome .qh-card{max-width:1000px;margin:0 auto;background:#ffffff;border:1px solid #e4e7ed;border-radius:15px;padding:0;overflow:hidden;box-shadow:0 6px 22px rgba(0,0,0,.06)}
 html.dark #qlaHome .qh-card{background:#18181b;border-color:#242428;box-shadow:0 6px 22px rgba(0,0,0,.4)}
 #qlaHome .qh-bar{height:3px;background:linear-gradient(90deg,#4a5d9b,#8e6cb8,#4a5d9b)}
@@ -137,6 +137,7 @@ html.dark #qlaHome .qh-empty{color:#71717a}
   </div>
 </div>
 <script>(function(){
+  try { if ('scrollRestoration' in history) history.scrollRestoration = 'manual'; } catch (e) {}
   var box = document.getElementById('qlaHome');
   function $(id){ return document.getElementById(id); }
   function fmtSize(n){
@@ -257,14 +258,24 @@ html.dark #qlaHome .qh-empty{color:#71717a}
         render(d);
         box.style.display = 'block';
         mount();
-        try {
-          if (!window.__qlaHomePos) {
-            window.__qlaHomePos = 1;
-            if (window.scrollY > 8) setTimeout(function () { window.scrollTo(0, 0); }, 60);
-          }
-        } catch (e) {}
+        keepOnTop();
       })
       .catch(function(){ drop(); });
+  }
+  // 卡片渲染后，若被顶出视口（浏览器恢复滚动、Vue 撑高布局等），拉回顶部
+  function keepOnTop(){
+    var tries = 0;
+    function step(){
+      tries++;
+      try {
+        var now = document.getElementById('qlaHome');
+        if (!now || !now.parentNode) return;
+        var top = now.getBoundingClientRect().top;
+        if (top < -4 && tries <= 8) window.scrollTo(0, 0);
+      } catch (e) {}
+      if (tries < 8) setTimeout(step, tries < 4 ? 120 : 400);
+    }
+    step();
   }
   if ($('qhQuit')) $('qhQuit').addEventListener('click', function(){
     fetch('/api/u/logout', { method: 'POST', credentials: 'include' })
