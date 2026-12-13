@@ -194,25 +194,18 @@ body.qla-user #app .upload-form{flex:0 0 auto;top:0}
     uh.insertBefore(box, hdr.nextSibling);
     return true;
   }
-  // 版权条排到最底部（历史记录之后）
-  function fixFooter(){
-    var cont = document.querySelector('#app .container');
-    if (!cont) return;
-    var ft = cont.querySelector('.page-footer');
-    if (ft && ft.nextElementSibling) cont.appendChild(ft);
-  }
   var pend = false;
   function schedule(){
     if (pend) return;
     pend = true;
-    setTimeout(function(){ pend = false; try { place(); fixFooter(); } catch (e) {} }, 200);
+    setTimeout(function(){ pend = false; try { place(); } catch (e) {} }, 200);
   }
   try {
     var mo = new MutationObserver(schedule);
     mo.observe(document.documentElement, { childList: true, subtree: true });
   } catch (e) {}
   var kick = 0, kickTimer = setInterval(function(){
-    place(); fixFooter();
+    place();
     if (++kick > 20) clearInterval(kickTimer);
   }, 400);
   function load(){
