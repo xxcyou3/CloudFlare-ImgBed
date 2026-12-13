@@ -92,7 +92,7 @@ const USERHOME = `<style id="qlaHomeCss">
 #qlaHome .qh-empty{padding:13px 0 6px;font-size:12px;color:var(--el-text-color-secondary);text-align:center}
 @media(max-width:520px){#qlaHome .qh-acts .qh-mini:first-child{display:none}}
 body.qla-user #qlaHome{flex:0 0 auto;margin:0 0 12px}
-body.qla-user #app .upload-home{height:auto;min-height:100vh}
+body.qla-user #app .upload-home{height:auto;min-height:0}
 body.qla-user #app .upload-form{flex:0 0 auto;top:0}
 </style>
 <div id="qlaHome">
