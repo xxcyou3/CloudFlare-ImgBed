@@ -62,7 +62,7 @@ const USERHOME = `<style id="qlaHomeCss">
 #qlaHome .qh-hi{font-size:13.5px;font-weight:600;line-height:1.3;color:var(--el-text-color-primary);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #qlaHome .qh-hi b{color:var(--el-color-primary)}
 #qlaHome .qh-role{display:inline-block;margin-left:6px;padding:0 6px;height:17px;line-height:16px;border-radius:999px;font-size:10.5px;font-weight:500;color:var(--el-color-primary);background:var(--el-color-primary-light-9);border:1px solid var(--el-color-primary-light-7);vertical-align:1px}
-#qlaHome .qh-sub{margin-top:2px;font-size:11.5px;line-height:1.45;color:var(--el-text-color-secondary)}
+#qlaHome .qh-sub{margin-top:1px;font-size:11.5px;line-height:1.4;color:var(--el-text-color-secondary);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #qlaHome .qh-btns{display:flex;gap:2px;align-items:center;flex:0 0 auto;margin-left:auto}
 #qlaHome .qh-lnk{border:0;background:transparent;padding:4px 8px;border-radius:6px;font:inherit;font-size:12.5px;color:var(--el-text-color-secondary);cursor:pointer;text-decoration:none;transition:.15s}
 #qlaHome .qh-lnk:hover{color:var(--el-color-primary);background:var(--el-fill-color-light)}
@@ -140,8 +140,7 @@ body.qla-user #app .upload-form{flex:0 0 auto;top:0}
     sub.push((st.fileCount||0) + ' 个文件');
     sub.push(fmtSize(st.totalSize||0));
     if (st.aliasCount) sub.push(st.aliasCount + ' 条链接');
-    if (u.shareEnabled) sub.push('分享已开启');
-    if (st.lastUploadAt) sub.push('最近 ' + fmtTime(st.lastUploadAt));
+    if (u.shareEnabled) sub.push('分享中');
     $('qhSub').textContent = sub.join(' · ');
     renderList(d.recent||[]);
   }
